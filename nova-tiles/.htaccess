@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Never serve the database dump, documentation or environment files.
+<FilesMatch "^(database\.sql|README\.md|AGENTS\.md|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Block hidden files such as .env, .git and editor metadata.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
