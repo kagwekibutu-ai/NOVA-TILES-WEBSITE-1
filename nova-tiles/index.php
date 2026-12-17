@@ -24,11 +24,14 @@ $home_collections = [
         'alt'   => 'Toilet suites and cisterns on display at the NOVA TILES showroom',
     ],
     [
-        'label' => 'Wash-Hand Basins',
-        'note'  => 'Basins & accessories',
-        'href'  => url('department.php?slug=basins'),
-        'image' => 'assets/images/departments/basins.jpg',
-        'alt'   => 'Wash-hand basins and kitchen sinks on display at the NOVA TILES showroom',
+        'label'       => 'Wash-Hand Basins',
+        'note'        => 'Basins & accessories',
+        'href'        => url('department.php?slug=basins'),
+        'image'       => 'assets/images/departments/wash-basin-types.jpg',
+        'alt'         => 'Illustrated guide to nine wash-hand basin types: drop-in, undermount, vessel, pedestal, wall-mount, corner, trough, semi-recessed and washstand',
+        'media_class' => 'arta-cat__media--contain',
+        'width'       => 1061,
+        'height'      => 1061,
     ],
     [
         'label' => 'Showers',
@@ -99,8 +102,8 @@ require __DIR__ . '/includes/header.php';
             <div class="arta-cat-grid">
                 <?php foreach ($home_collections as $collection): ?>
                     <a class="arta-cat" href="<?= e($collection['href']) ?>">
-                        <span class="arta-cat__media">
-                            <img src="<?= e(url($collection['image'])) ?>" alt="<?= e($collection['alt']) ?>" loading="lazy" width="600" height="900">
+                        <span class="arta-cat__media<?= !empty($collection['media_class']) ? ' ' . e($collection['media_class']) : '' ?>">
+                            <img src="<?= e(url($collection['image'])) ?>" alt="<?= e($collection['alt']) ?>" loading="lazy" width="<?= (int) ($collection['width'] ?? 600) ?>" height="<?= (int) ($collection['height'] ?? 900) ?>">
                         </span>
                         <span class="arta-cat__label">
                             <span class="arta-cat__name"><?= e($collection['label']) ?></span>

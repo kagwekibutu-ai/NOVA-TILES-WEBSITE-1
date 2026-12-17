@@ -152,6 +152,11 @@ $make_url = function (array $overrides = []) use ($slug, $type, $sort): string {
 };
 
 $department_name = (string) $department['name'];
+$department_image_alt = (string) ($department['image_alt'] ?? $department_name . ' display at the NOVA TILES showroom');
+$department_image_caption = (string) ($department['image_caption'] ?? $department_name . ' · NOVA TILES showroom');
+$department_media_class = 'dept-hero__media' . (($department['image_fit'] ?? 'cover') === 'contain' ? ' dept-hero__media--contain' : '');
+$department_image_width = (int) ($department['image_width'] ?? 900);
+$department_image_height = (int) ($department['image_height'] ?? 675);
 $department_displays = array_values(array_filter(
     showroom_displays(),
     static fn (array $display): bool => in_array((string) $display['key'], $department['showrooms'], true)
@@ -208,9 +213,9 @@ require __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
-            <figure class="dept-hero__media">
-                <img src="<?= e(image_url((string) $department['image'])) ?>" alt="<?= e($department_name) ?> display at the NOVA TILES showroom" fetchpriority="high" width="900" height="675">
-                <figcaption><?= e($department_name) ?> · NOVA TILES showroom</figcaption>
+            <figure class="<?= e($department_media_class) ?>">
+                <img src="<?= e(image_url((string) $department['image'])) ?>" alt="<?= e($department_image_alt) ?>" fetchpriority="high" width="<?= $department_image_width ?>" height="<?= $department_image_height ?>">
+                <figcaption><?= e($department_image_caption) ?></figcaption>
             </figure>
         </div>
     </section>

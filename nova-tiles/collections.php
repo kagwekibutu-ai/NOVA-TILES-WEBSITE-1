@@ -49,10 +49,14 @@ require __DIR__ . '/includes/header.php';
                     $dept_count = (int) ($department_counts[$dept_slug] ?? 0);
                     $dept_url = url('department.php?slug=' . rawurlencode($dept_slug));
                     $dept_types = catalogue_department_types($dept_slug, false);
+                    $dept_image_alt = (string) ($dept['image_alt'] ?? $dept['name'] . ' display at the NOVA TILES showroom');
+                    $dept_media_class = 'coll-dept__media' . (($dept['image_fit'] ?? 'cover') === 'contain' ? ' coll-dept__media--contain' : '');
+                    $dept_image_width = (int) ($dept['image_width'] ?? 900);
+                    $dept_image_height = (int) ($dept['image_height'] ?? 675);
                     ?>
                     <article class="coll-dept">
-                        <a class="coll-dept__media" href="<?= e($dept_url) ?>" aria-label="Explore <?= e((string) $dept['name']) ?>">
-                            <img src="<?= e(image_url((string) $dept['image'])) ?>" alt="<?= e((string) $dept['name']) ?> display at the NOVA TILES showroom" loading="lazy" width="900" height="675">
+                        <a class="<?= e($dept_media_class) ?>" href="<?= e($dept_url) ?>" aria-label="Explore <?= e((string) $dept['name']) ?>">
+                            <img src="<?= e(image_url((string) $dept['image'])) ?>" alt="<?= e($dept_image_alt) ?>" loading="lazy" width="<?= $dept_image_width ?>" height="<?= $dept_image_height ?>">
                             <span class="coll-dept__number"><?= e(sprintf('%02d', $dept_index)) ?></span>
                         </a>
 

@@ -4585,6 +4585,18 @@ body {
     transform: scale(1.05);
 }
 
+.arta-cat__media--contain {
+    background: #f4f1f7;
+}
+
+.arta-cat__media--contain img {
+    object-fit: contain;
+}
+
+.arta-cat:hover .arta-cat__media--contain img {
+    transform: none;
+}
+
 .arta-cat__label {
     display: flex;
     flex-direction: column;
@@ -5189,6 +5201,11 @@ body {
     box-shadow: 0 28px 60px rgba(0, 0, 0, 0.26);
 }
 
+.dept-hero__media--contain img {
+    object-fit: contain;
+    background: #f4f1f7;
+}
+
 .dept-hero__media figcaption {
     margin-top: 11px;
     font-family: var(--font-sans);
@@ -5311,6 +5328,18 @@ body {
 
 .coll-dept:hover .coll-dept__media img {
     transform: scale(1.04);
+}
+
+.coll-dept__media--contain {
+    background: #f4f1f7;
+}
+
+.coll-dept__media--contain img {
+    object-fit: contain;
+}
+
+.coll-dept:hover .coll-dept__media--contain img {
+    transform: none;
 }
 
 .coll-dept__number {
