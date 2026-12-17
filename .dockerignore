@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.env
+.env.example
+README.md
+*.md
+index.html
+docker-compose.yml
+nova-tiles/config/config.local.php
+nova-tiles/uploads/*
+!nova-tiles/uploads/.htaccess
+*.log

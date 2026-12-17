@@ -7,9 +7,8 @@
 --   3. Click "Import", choose this file and press "Go".
 --   (Or from a terminal: mysql -u root < database.sql)
 --
--- Default admin account (change the password after first login):
---   Username: admin
---   Password: NovaTiles@2026
+-- Default admin username: admin
+-- Change the password after first login from Admin → Account.
 --
 -- NOTE: Office phone (0793947137) and WhatsApp (+254793947137) are seeded
 -- below. Email is left empty; update any office details in Admin → Settings.

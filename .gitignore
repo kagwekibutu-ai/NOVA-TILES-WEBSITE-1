@@ -3,3 +3,4 @@
 error_log
 .DS_Store
 Thumbs.db
+nova-tiles/config/config.local.php
