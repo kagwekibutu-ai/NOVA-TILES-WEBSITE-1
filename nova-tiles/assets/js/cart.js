@@ -9,7 +9,8 @@
 
     const config = window.NOVA || {};
     const STORAGE_KEY = config.storageKey || 'nova_tiles_cart_v1';
-    const API_URL = (config.base || '') + '/api/products.php';
+    const API_URL = config.productsUrl || ((config.base || '') + '/api/products.php');
+    const PRODUCTS_PAGE_URL = config.productsPageUrl || ((config.base || '') + '/products.php');
 
     const state = {
         items: [],
@@ -188,7 +189,11 @@
 
         state.loading = true;
 
-        return fetch(API_URL, {
+        const staticMode = Boolean(config.productsUrl);
+
+        return fetch(API_URL, staticMode ? {
+            headers: { 'Accept': 'application/json' }
+        } : {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ ids: ids })
@@ -199,7 +204,9 @@
             })
             .then(function (data) {
                 if (!data || !Array.isArray(data.products)) return false;
+                const wanted = new Set(ids);
                 data.products.forEach(function (product) {
+                    if (staticMode && !wanted.has(Number(product.id))) return;
                     state.products.set(Number(product.id), product);
                 });
                 return true;
@@ -273,7 +280,7 @@
             container.innerHTML = '<div class="cart-empty">' +
                 '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 8h11.6L19 21H5L6.2 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>' +
                 '<p>Your order list is empty.</p>' +
-                '<a class="text-link" href="' + escapeHtml((config.base || '') + '/products.php') + '">Browse the collection</a>' +
+                '<a class="text-link" href="' + escapeHtml(PRODUCTS_PAGE_URL) + '">Browse the collection</a>' +
                 '</div>';
         } else {
             container.innerHTML = state.items.map(function (item) {

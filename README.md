@@ -1,25 +1,43 @@
 # Nova-Tiles-Website
 
-NOVA TILES is a PHP + MySQL catalogue and WhatsApp ordering website for tiles, taps, bathroom and sanitary ware in Ruiru, Kenya.
+NOVA TILES is a catalogue and WhatsApp ordering website for tiles, taps, bathroom and sanitary ware in Ruiru, Kenya. The public website is hosted on GitHub Pages as a static site, and the full PHP + MySQL version (with admin panel) lives in `nova-tiles/`.
 
 ## Live Website
 
-**Live site:** [Open NOVA TILES](https://YOUR-LIVE-SITE-URL)
+**Live site:** [Open NOVA TILES](https://kagwekibutu-ai.github.io/Nova-Tiles-Website/)
 
-> Not deployed yet: replace `https://YOUR-LIVE-SITE-URL` with the public hosting address after deployment. You can also set it as the repository Website link in **Settings → General → Website** or with:
->
-> `gh repo edit kagwekibutu-ai/Nova-Tiles-Website --homepage "https://your-domain"`
+The live site is served by GitHub Pages from the `docs/` folder on the `main` branch. It is a static snapshot of the catalogue: browsing, category and type filters, search, sorting, pagination, the order list, and WhatsApp checkout/contact all work without a server.
+
+> The admin panel, MySQL database, and server-side saving of orders and messages are not part of the GitHub Pages site. Use the PHP hosting options below for those features.
+
+The live address is also set as the repository Website link:
+
+`gh repo edit kagwekibutu-ai/Nova-Tiles-Website --homepage "https://kagwekibutu-ai.github.io/Nova-Tiles-Website/"`
 
 ## What is included
 
-- Public website in `nova-tiles/`: homepage, catalogue, collections, department pages, product detail, cart, checkout, order confirmation and contact.
-- Admin panel at `/admin` for products, categories, orders, messages and site settings.
+- Static GitHub Pages site in `docs/`: homepage, full catalogue, 4 department pages, 107 product pages, collections, about, cart, checkout, contact and a 404 page. Catalogue data is in `docs/data/products.json`.
+- Public PHP website in `nova-tiles/`: the same public pages plus an order confirmation page and server-side form handling.
+- Admin panel at `/admin` for products, categories, orders, messages and site settings (PHP hosting only).
 - Responsive sandstone/ARTA design with GSAP + ScrollTrigger animations and reduced-motion support.
 - `nova-tiles/database.sql` schema and seed data.
 
 ## Deployment
 
-Requirements: PHP 8.1+ with `pdo_mysql`, MySQL/MariaDB, and Apache with `.htaccess` support (or the included Docker setup).
+### GitHub Pages (static site)
+
+GitHub Pages is configured to deploy from `main` / `docs`. Any push to `main` that changes `docs/` triggers a new deployment; no build step is required because the HTML, assets and catalogue JSON are committed.
+
+```bash
+gh api --method POST repos/kagwekibutu-ai/Nova-Tiles-Website/pages \
+  -f "source[branch]=main" -f "source[path]=/docs"
+```
+
+The `docs/` version is a static snapshot. If products, categories, prices or settings change in the PHP admin/database, refresh the affected files in `docs/` (or re-export the pages) to update the live site.
+
+### PHP hosting requirements
+
+PHP 8.1+ with `pdo_mysql`, MySQL/MariaDB, and Apache with `.htaccess` support (or the included Docker setup).
 
 ### Option A — Shared PHP hosting (cPanel, InfinityFree, AwardSpace, etc.)
 
@@ -72,22 +90,31 @@ Add a persistent disk or volume mounted at `/var/www/html/uploads` so uploaded p
 
 ## Security checklist
 
-- Change the default `admin` password immediately after first login.
+- Change the default `admin` password immediately after first login on PHP hosting.
 - Keep `config.local.php` and `.env` out of Git (already ignored).
 - Keep `NOVA_DEBUG` off in production.
-- Enable HTTPS/SSL on your hosting account before sharing the site publicly.
+- Enable HTTPS/SSL on your PHP hosting account before sharing it publicly (GitHub Pages provides HTTPS automatically).
+- Older commits in this public repository contain a legacy default admin password; never reuse that password, and consider rewriting history if the repo must be fully clean.
 
 ## Project structure
 
 ```text
-index.html                  Local launcher for the website
+index.html                  Local launcher for the PHP website
+docs/                       GitHub Pages static site
+  index.html                Static homepage
+  products.html             Catalogue with static filters/search/sort
+  department-*.html         Department catalogue pages
+  product-*.html            Product detail pages
+  cart.html / checkout.html Static cart and WhatsApp checkout
+  data/products.json        Static catalogue data
+  assets/                   Copied CSS, JS and images
 Dockerfile                  PHP 8.4 + Apache production image
 docker-compose.yml          Local/production web + MariaDB stack
 docker/                     Apache and PHP configuration for Docker
-nova-tiles/                 Website document root
+nova-tiles/                 PHP website document root
   config/config.php         Loads environment variables or config.local.php
   config/config.example.php Template for hosting database credentials
-  assets/                   CSS, JS (including GSAP), images
+  assets/                   CSS, JS (including GSAP and static-site scripts), images
   admin/                    Admin panel
   api/                      JSON endpoints
   includes/                 Shared PHP bootstrap and partials
