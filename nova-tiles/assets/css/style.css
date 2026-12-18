@@ -1,22 +1,22 @@
 /* ============================================================
    NOVA TILES — Main stylesheet
-   Palette: Milk #FBF7F4 · Oat #E5DED2 · Taupe #A39382 · Mocha #685D54 · Charcoal #232323
+   Palette: Cream #FAF6F0 · Latte #E7D6C1 · Caramel #C48A5A · Mocha #6B4A3A · Espresso #2B1D17
    Type: Playfair Display (display serif) · Inter (headings, body, UI & numbers)
    ============================================================ */
 
 :root {
-    --milk: #FBF7F4;
-    --oat: #E5DED2;
-    --taupe: #A39382;
-    --mocha: #685D54;
+    --milk: #FAF6F0;
+    --oat: #E7D6C1;
+    --taupe: #C48A5A;
+    --mocha: #6B4A3A;
     --desert-rock: var(--taupe);
     --soft-sandstone: var(--taupe);
     --creamed-oat: var(--oat);
     --porcelain-mist: var(--oat);
     --feather-white: var(--milk);
-    --charcoal: #232323;
+    --charcoal: #2B1D17;
     --charcoal-soft: var(--mocha);
-    --charcoal-deep: #232323;
+    --charcoal-deep: #2B1D17;
     --gold: var(--taupe);
     --gold-dark: var(--mocha);
     --gold-hover: var(--mocha);
@@ -25,15 +25,15 @@
     --ivory-soft: var(--milk);
     --stone: var(--mocha);
     --stone-light: var(--taupe);
-    --line: rgba(163, 147, 130, 0.35);
-    --line-dark: rgba(251, 247, 244, 0.18);
+    --line: rgba(196, 138, 90, 0.35);
+    --line-dark: rgba(250, 246, 240, 0.18);
     --white: #FFFFFF;
     --green: #25D366;
     --success: #3f6b4f;
     --error: #a4483c;
     --radius: 2px;
-    --shadow-sm: 0 10px 30px rgba(35, 35, 35, 0.07);
-    --shadow-md: 0 26px 70px rgba(35, 35, 35, 0.16);
+    --shadow-sm: 0 10px 30px rgba(43, 29, 23, 0.07);
+    --shadow-md: 0 26px 70px rgba(43, 29, 23, 0.16);
     --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --font-heading: 'Inter', 'Segoe UI', Arial, sans-serif;
     --font-number: 'Inter', 'Segoe UI', Arial, sans-serif;
@@ -353,7 +353,7 @@ input, select, textarea {
 .btn--gold:hover {
     background: var(--gold-hover);
     border-color: var(--gold-hover);
-    color: var(--charcoal-deep);
+    color: var(--milk);
 }
 
 .btn--dark {
@@ -371,7 +371,7 @@ input, select, textarea {
 .btn--outline {
     background: transparent;
     color: var(--charcoal);
-    border-color: rgba(35, 35, 35, 0.35);
+    border-color: rgba(43, 29, 23, 0.35);
 }
 
 .btn--outline:hover {
@@ -383,7 +383,7 @@ input, select, textarea {
 .btn--light-outline {
     background: transparent;
     color: var(--ivory);
-    border-color: rgba(251, 247, 244, 0.35);
+    border-color: rgba(250, 246, 240, 0.35);
 }
 
 .btn--light-outline:hover {
@@ -424,7 +424,7 @@ input, select, textarea {
 }
 
 .icon-btn:hover {
-    background: rgba(35, 35, 35, 0.06);
+    background: rgba(43, 29, 23, 0.06);
 }
 
 .icon-btn--light {
@@ -432,7 +432,7 @@ input, select, textarea {
 }
 
 .icon-btn--light:hover {
-    background: rgba(251, 247, 244, 0.1);
+    background: rgba(250, 246, 240, 0.1);
 }
 
 .icon-link {
@@ -483,7 +483,7 @@ input, select, textarea {
     align-items: center;
     gap: 8px;
     color: var(--gold-light);
-    border-bottom: 1px solid rgba(229, 222, 210, 0.45);
+    border-bottom: 1px solid rgba(231, 214, 193, 0.45);
     padding-bottom: 2px;
     transition: color 0.2s var(--ease);
 }
@@ -502,14 +502,14 @@ input, select, textarea {
     position: sticky;
     top: 0;
     z-index: 120;
-    background: rgba(251, 247, 244, 0.96);
+    background: rgba(250, 246, 240, 0.96);
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(14px);
     transition: box-shadow 0.25s var(--ease);
 }
 
 .site-header.is-scrolled {
-    box-shadow: 0 12px 32px rgba(35, 35, 35, 0.08);
+    box-shadow: 0 12px 32px rgba(43, 29, 23, 0.08);
 }
 
 .site-header__inner {
@@ -945,7 +945,7 @@ input, select, textarea {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(200deg, rgba(35, 35, 35, 0) 55%, rgba(35, 35, 35, 0.28) 100%);
+    background: linear-gradient(200deg, rgba(43, 29, 23, 0) 55%, rgba(43, 29, 23, 0.28) 100%);
     pointer-events: none;
 }
 
@@ -958,7 +958,7 @@ input, select, textarea {
     align-items: center;
     gap: 14px;
     padding: 14px 20px;
-    background: rgba(251, 247, 244, 0.93);
+    background: rgba(250, 246, 240, 0.93);
     backdrop-filter: blur(6px);
     font-size: 10px;
     letter-spacing: 0.22em;
@@ -1030,7 +1030,7 @@ input, select, textarea {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(35, 35, 35, 0) 42%, rgba(35, 35, 35, 0.82) 100%);
+    background: linear-gradient(180deg, rgba(43, 29, 23, 0) 42%, rgba(43, 29, 23, 0.82) 100%);
     pointer-events: none;
 }
 
@@ -1068,7 +1068,7 @@ input, select, textarea {
     gap: 12px;
     margin-top: 12px;
     padding-top: 14px;
-    border-top: 1px solid rgba(251, 247, 244, 0.22);
+    border-top: 1px solid rgba(250, 246, 240, 0.22);
     font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -1101,7 +1101,7 @@ input, select, textarea {
 }
 
 .category-card:hover {
-    border-color: rgba(163, 147, 130, 0.55);
+    border-color: rgba(196, 138, 90, 0.55);
     box-shadow: var(--shadow-sm);
     transform: translateY(-2px);
 }
@@ -1195,7 +1195,7 @@ input, select, textarea {
 }
 
 .product-card:hover {
-    border-color: rgba(163, 147, 130, 0.5);
+    border-color: rgba(196, 138, 90, 0.5);
     box-shadow: var(--shadow-sm);
 }
 
@@ -2511,7 +2511,7 @@ input, select, textarea {
     outline: none;
     background: var(--white);
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(163, 147, 130, 0.14);
+    box-shadow: 0 0 0 3px rgba(196, 138, 90, 0.14);
 }
 
 .field.has-error input,
@@ -3033,7 +3033,7 @@ input, select, textarea {
 
 .about-band p {
     margin-top: 14px;
-    color: rgba(251, 247, 244, 0.82);
+    color: rgba(250, 246, 240, 0.82);
     font-size: 15px;
 }
 
@@ -3275,7 +3275,7 @@ input, select, textarea {
     background: var(--green);
     color: var(--white);
     border-radius: 40px;
-    box-shadow: 0 12px 30px rgba(35, 35, 35, 0.24);
+    box-shadow: 0 12px 30px rgba(43, 29, 23, 0.24);
     transition: transform 0.25s var(--ease), background 0.25s var(--ease);
 }
 
@@ -3402,7 +3402,7 @@ input, select, textarea {
     position: fixed;
     inset: 0;
     z-index: 490;
-    background: rgba(35, 35, 35, 0.55);
+    background: rgba(43, 29, 23, 0.55);
     backdrop-filter: blur(2px);
     opacity: 0;
     transition: opacity 0.3s var(--ease);
@@ -3416,7 +3416,7 @@ input, select, textarea {
     position: fixed;
     inset: 0;
     z-index: 470;
-    background: rgba(35, 35, 35, 0.55);
+    background: rgba(43, 29, 23, 0.55);
     backdrop-filter: blur(2px);
     opacity: 0;
     transition: opacity 0.3s var(--ease);
@@ -3442,7 +3442,7 @@ input, select, textarea {
     flex-direction: column;
     width: min(440px, 100%);
     background: var(--ivory);
-    box-shadow: -20px 0 60px rgba(35, 35, 35, 0.25);
+    box-shadow: -20px 0 60px rgba(43, 29, 23, 0.25);
     transform: translateX(100%);
     transition: transform 0.35s var(--ease);
 }
@@ -3623,7 +3623,7 @@ input, select, textarea {
 .modal__overlay {
     position: absolute;
     inset: 0;
-    background: rgba(35, 35, 35, 0.6);
+    background: rgba(43, 29, 23, 0.6);
     backdrop-filter: blur(3px);
 }
 
@@ -3663,7 +3663,7 @@ input, select, textarea {
     top: 12px;
     right: 12px;
     z-index: 3;
-    background: rgba(251, 247, 244, 0.92);
+    background: rgba(250, 246, 240, 0.92);
 }
 
 .modal__body h2 {
@@ -3924,7 +3924,7 @@ input, select, textarea {
 
     .shop-filters.is-open {
         transform: none;
-        box-shadow: 20px 0 60px rgba(35, 35, 35, 0.25);
+        box-shadow: 20px 0 60px rgba(43, 29, 23, 0.25);
     }
 
     .filters-close {
@@ -4250,7 +4250,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 130;
-    background: rgba(251, 247, 244, 0.93);
+    background: rgba(250, 246, 240, 0.93);
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(14px);
 }
@@ -4261,7 +4261,7 @@ body {
     left: 0;
     right: 0;
     background: transparent;
-    border-bottom: 1px solid rgba(251, 247, 244, 0.18);
+    border-bottom: 1px solid rgba(250, 246, 240, 0.18);
     backdrop-filter: none;
     box-shadow: none !important;
 }
@@ -4353,7 +4353,7 @@ body {
 }
 
 .site-header--overlay .rd-nav__link {
-    color: rgba(251, 247, 244, 0.94);
+    color: rgba(250, 246, 240, 0.94);
 }
 
 .site-header--overlay .rd-nav__link:hover,
@@ -4429,7 +4429,7 @@ body {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(35, 35, 35, 0.46) 0%, rgba(35, 35, 35, 0.2) 30%, rgba(35, 35, 35, 0.34) 68%, rgba(35, 35, 35, 0.62) 100%);
+        linear-gradient(180deg, rgba(43, 29, 23, 0.46) 0%, rgba(43, 29, 23, 0.2) 30%, rgba(43, 29, 23, 0.34) 68%, rgba(43, 29, 23, 0.62) 100%);
 }
 
 .arta-hero__content {
@@ -4460,7 +4460,7 @@ body {
     letter-spacing: 0.02em;
     line-height: 0.78;
     color: var(--feather-white);
-    text-shadow: 0 14px 50px rgba(35, 35, 35, 0.28);
+    text-shadow: 0 14px 50px rgba(43, 29, 23, 0.28);
 }
 
 .arta-hero__sub {
@@ -4510,8 +4510,8 @@ body {
 
 .pill-btn--glass {
     color: var(--feather-white);
-    background: rgba(35, 35, 35, 0.42);
-    border-color: rgba(251, 247, 244, 0.34);
+    background: rgba(43, 29, 23, 0.42);
+    border-color: rgba(250, 246, 240, 0.34);
     backdrop-filter: blur(10px);
 }
 
@@ -4559,7 +4559,7 @@ body {
 .arta-intro__copy {
     padding-left: clamp(24px, 4vw, 58px);
     padding-top: 6px;
-    border-left: 1px solid rgba(35, 35, 35, 0.18);
+    border-left: 1px solid rgba(43, 29, 23, 0.18);
     color: var(--stone);
     font-size: 14px;
     line-height: 1.85;
@@ -4604,7 +4604,7 @@ body {
     overflow: hidden;
     border-radius: 18px;
     background: var(--creamed-oat);
-    box-shadow: 0 16px 36px rgba(35, 35, 35, 0.07);
+    box-shadow: 0 16px 36px rgba(43, 29, 23, 0.07);
 }
 
 .arta-cat__media img {
@@ -4694,7 +4694,7 @@ body {
     background: var(--feather-white);
     border: 1px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 18px 44px rgba(35, 35, 35, 0.05);
+    box-shadow: 0 18px 44px rgba(43, 29, 23, 0.05);
 }
 
 .showroom-display__body {
@@ -4839,7 +4839,7 @@ body {
     bottom: 14px;
     padding: 7px 11px;
     border-radius: 999px;
-    background: rgba(35, 35, 35, 0.62);
+    background: rgba(43, 29, 23, 0.62);
     color: var(--feather-white);
     font-family: var(--font-sans);
     font-size: 8px;
@@ -4906,7 +4906,7 @@ body {
     margin: 0;
     overflow: hidden;
     border-radius: 16px 16px 0 0;
-    box-shadow: 0 16px 30px rgba(35, 35, 35, 0.14);
+    box-shadow: 0 16px 30px rgba(43, 29, 23, 0.14);
 }
 
 .arta-cta__decor img {
@@ -5042,9 +5042,9 @@ body {
     gap: 0;
     background: var(--charcoal-deep);
     color: var(--feather-white);
-    border: 1px solid rgba(251, 247, 244, 0.14);
+    border: 1px solid rgba(250, 246, 240, 0.14);
     border-radius: 50%;
-    box-shadow: 0 12px 28px rgba(35, 35, 35, 0.24);
+    box-shadow: 0 12px 28px rgba(43, 29, 23, 0.24);
 }
 
 .site-footer--arta .whatsapp-fab:hover,
@@ -5079,7 +5079,7 @@ body {
     width: 400px;
     height: 400px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(163, 147, 130, 0.22), transparent 68%);
+    background: radial-gradient(circle, rgba(196, 138, 90, 0.22), transparent 68%);
     pointer-events: none;
 }
 
@@ -5099,7 +5099,7 @@ body {
 }
 
 .page-hero__text {
-    color: rgba(251, 247, 244, 0.78);
+    color: rgba(250, 246, 240, 0.78);
     font-size: 14.5px;
 }
 
@@ -5112,7 +5112,7 @@ body {
 }
 
 .page-hero .breadcrumb {
-    color: rgba(251, 247, 244, 0.62);
+    color: rgba(250, 246, 240, 0.62);
 }
 
 .page-hero .breadcrumb a:hover {
@@ -5124,7 +5124,7 @@ body {
 }
 
 .breadcrumb--light {
-    color: rgba(251, 247, 244, 0.62);
+    color: rgba(250, 246, 240, 0.62);
 }
 
 .breadcrumb--light a:hover {
@@ -5141,7 +5141,7 @@ body {
     overflow: hidden;
     padding: clamp(46px, 6.5vw, 84px) 0 clamp(52px, 7vw, 92px);
     background:
-        radial-gradient(circle at 88% 12%, rgba(163, 147, 130, 0.26), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(196, 138, 90, 0.26), transparent 42%),
         var(--charcoal-deep);
     color: var(--feather-white);
     border-radius: 0 0 28px 28px;
@@ -5182,7 +5182,7 @@ body {
     margin: 0;
     font-size: 14px;
     line-height: 1.8;
-    color: rgba(251, 247, 244, 0.8);
+    color: rgba(250, 246, 240, 0.8);
 }
 
 .dept-hero__stats {
@@ -5191,7 +5191,7 @@ body {
     gap: 20px 40px;
     margin: 26px 0 30px;
     padding-top: 22px;
-    border-top: 1px solid rgba(251, 247, 244, 0.16);
+    border-top: 1px solid rgba(250, 246, 240, 0.16);
 }
 
 .dept-hero__stats li {
@@ -5234,8 +5234,8 @@ body {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: 22px;
-    border: 1px solid rgba(251, 247, 244, 0.16);
-    box-shadow: 0 28px 60px rgba(35, 35, 35, 0.26);
+    border: 1px solid rgba(250, 246, 240, 0.16);
+    box-shadow: 0 28px 60px rgba(43, 29, 23, 0.26);
 }
 
 .dept-hero__media--contain img {
@@ -5354,7 +5354,7 @@ body {
     background: var(--feather-white);
     border: 1px solid var(--line);
     border-radius: 22px;
-    box-shadow: 0 18px 44px rgba(35, 35, 35, 0.05);
+    box-shadow: 0 18px 44px rgba(43, 29, 23, 0.05);
 }
 
 .coll-dept__media {
@@ -5394,7 +5394,7 @@ body {
     left: 16px;
     padding: 7px 12px;
     border-radius: 999px;
-    background: rgba(35, 35, 35, 0.58);
+    background: rgba(43, 29, 23, 0.58);
     color: var(--feather-white);
     font-family: var(--font-sans);
     font-size: 9.5px;
@@ -5632,7 +5632,7 @@ body {
 
     .site-header--overlay {
         position: absolute;
-        background: linear-gradient(180deg, rgba(35, 35, 35, 0.48), transparent);
+        background: linear-gradient(180deg, rgba(43, 29, 23, 0.48), transparent);
         border-bottom: 0;
     }
 
@@ -5653,7 +5653,7 @@ body {
     }
 
     .site-header--overlay .icon-btn:hover {
-        background: rgba(251, 247, 244, 0.12);
+        background: rgba(250, 246, 240, 0.12);
     }
 
     .site-header__brand,
@@ -5692,7 +5692,7 @@ body {
         padding-left: 0;
         padding-top: 22px;
         border-left: 0;
-        border-top: 1px solid rgba(35, 35, 35, 0.18);
+        border-top: 1px solid rgba(43, 29, 23, 0.18);
     }
 
     .dept-hero__inner {

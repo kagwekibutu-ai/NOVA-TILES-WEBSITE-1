@@ -3,12 +3,12 @@
    ============================================================ */
 
 :root {
-    --milk: #FBF7F4;
-    --oat: #E5DED2;
-    --taupe: #A39382;
-    --mocha: #685D54;
-    --charcoal: #232323;
-    --charcoal-deep: #232323;
+    --milk: #FAF6F0;
+    --oat: #E7D6C1;
+    --taupe: #C48A5A;
+    --mocha: #6B4A3A;
+    --charcoal: #2B1D17;
+    --charcoal-deep: #2B1D17;
     --gold: var(--taupe);
     --gold-dark: var(--mocha);
     --gold-hover: var(--mocha);
@@ -19,7 +19,7 @@
     --white: #FFFFFF;
     --stone: var(--mocha);
     --stone-light: var(--taupe);
-    --line: rgba(163, 147, 130, 0.35);
+    --line: rgba(196, 138, 90, 0.35);
     --success: #3f6b4f;
     --error: #a4483c;
     --warning: #b07d2c;
@@ -27,8 +27,8 @@
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
     --sidebar-w: 262px;
-    --shadow-sm: 0 8px 24px rgba(35, 35, 35, 0.06);
-    --shadow-md: 0 20px 50px rgba(35, 35, 35, 0.12);
+    --shadow-sm: 0 8px 24px rgba(43, 29, 23, 0.06);
+    --shadow-md: 0 20px 50px rgba(43, 29, 23, 0.12);
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -144,7 +144,7 @@ textarea {
     align-items: center;
     gap: 12px;
     padding: 2px 8px 22px;
-    border-bottom: 1px solid rgba(251, 247, 244, 0.14);
+    border-bottom: 1px solid rgba(250, 246, 240, 0.14);
 }
 
 .admin-brand .brand-text {
@@ -171,7 +171,7 @@ textarea {
 .admin-brand .admin-brand__tag {
     margin-left: auto;
     padding: 3px 7px;
-    border: 1px solid rgba(163, 147, 130, 0.45);
+    border: 1px solid rgba(196, 138, 90, 0.45);
     font-size: 7.5px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -206,7 +206,7 @@ textarea {
     padding: 10px 12px;
     border-radius: var(--radius);
     font-size: 12.5px;
-    color: rgba(251, 247, 244, 0.74);
+    color: rgba(250, 246, 240, 0.74);
     transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
@@ -217,12 +217,12 @@ textarea {
 }
 
 .admin-nav a:hover {
-    background: rgba(251, 247, 244, 0.07);
+    background: rgba(250, 246, 240, 0.07);
     color: var(--ivory);
 }
 
 .admin-nav a.is-active {
-    background: rgba(163, 147, 130, 0.16);
+    background: rgba(196, 138, 90, 0.16);
     color: var(--ivory);
     box-shadow: inset 2px 0 0 var(--gold);
 }
@@ -253,7 +253,7 @@ textarea {
     gap: 4px;
     margin-top: 24px;
     padding-top: 18px;
-    border-top: 1px solid rgba(251, 247, 244, 0.14);
+    border-top: 1px solid rgba(250, 246, 240, 0.14);
 }
 
 .admin-sidebar__foot a,
@@ -267,14 +267,14 @@ textarea {
     border: 0;
     border-radius: var(--radius);
     font-size: 12px;
-    color: rgba(251, 247, 244, 0.7);
+    color: rgba(250, 246, 240, 0.7);
     text-align: left;
     transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .admin-sidebar__foot a:hover,
 .admin-sidebar__foot button:hover {
-    background: rgba(251, 247, 244, 0.07);
+    background: rgba(250, 246, 240, 0.07);
     color: var(--ivory);
 }
 
@@ -299,7 +299,7 @@ textarea {
     gap: 16px;
     min-height: 68px;
     padding: 0 clamp(18px, 3vw, 34px);
-    background: rgba(251, 247, 244, 0.95);
+    background: rgba(250, 246, 240, 0.95);
     border-bottom: 1px solid var(--line);
     backdrop-filter: blur(10px);
 }
@@ -394,7 +394,7 @@ textarea {
     position: fixed;
     inset: 0;
     z-index: 190;
-    background: rgba(35, 35, 35, 0.5);
+    background: rgba(43, 29, 23, 0.5);
 }
 
 /* ---------- Page head ---------- */
@@ -472,7 +472,7 @@ textarea {
 .btn--gold:hover {
     background: var(--gold-hover);
     border-color: var(--gold-hover);
-    color: var(--charcoal-deep);
+    color: var(--milk);
 }
 
 .btn--dark {
@@ -667,7 +667,7 @@ textarea {
 
 .stat-card__meta a {
     color: var(--gold-dark);
-    border-bottom: 1px solid rgba(163, 147, 130, 0.4);
+    border-bottom: 1px solid rgba(196, 138, 90, 0.4);
 }
 
 /* ---------- Dashboard columns ---------- */
@@ -1064,7 +1064,7 @@ table.admin-table {
 .admin-form textarea:focus {
     outline: none;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(163, 147, 130, 0.12);
+    box-shadow: 0 0 0 3px rgba(196, 138, 90, 0.12);
 }
 
 .admin-form .input-narrow {
@@ -1250,7 +1250,7 @@ table.admin-table {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(35, 35, 35, 0.55) 0%, rgba(35, 35, 35, 0.88) 100%);
+    background: linear-gradient(180deg, rgba(43, 29, 23, 0.55) 0%, rgba(43, 29, 23, 0.88) 100%);
 }
 
 .login-visual__brand,
@@ -1296,7 +1296,7 @@ table.admin-table {
 .login-visual p {
     max-width: 380px;
     margin-top: 14px;
-    color: rgba(251, 247, 244, 0.72);
+    color: rgba(250, 246, 240, 0.72);
     font-size: 13px;
     line-height: 1.7;
 }
@@ -1611,7 +1611,7 @@ table.admin-table {
     .admin-sidebar {
         transform: translateX(-100%);
         transition: transform 0.3s var(--ease);
-        box-shadow: 24px 0 60px rgba(35, 35, 35, 0.25);
+        box-shadow: 24px 0 60px rgba(43, 29, 23, 0.25);
     }
 
     .admin-sidebar.is-open {
