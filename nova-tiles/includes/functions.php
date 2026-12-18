@@ -88,13 +88,13 @@ function abort_page(int $status, string $heading, string $message): void
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . e($heading) . ' — NOVA TILES</title>'
-        . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F4A300;'
-        . 'color:#2B0A00;font-family:Inter,Arial,sans-serif;padding:24px;}'
-        . '.box{max-width:540px;text-align:center}.k{color:#D9480F;letter-spacing:.3em;'
+        . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E8A94D;'
+        . 'color:#1A1008;font-family:Inter,Arial,sans-serif;padding:24px;}'
+        . '.box{max-width:540px;text-align:center}.k{color:#E06020;letter-spacing:.3em;'
         . 'font-size:11px;text-transform:uppercase}h1{font-family:Georgia,serif;font-weight:500;'
-        . 'font-size:34px;line-height:1.2;margin:18px 0 12px}p{color:#7A1F0B;font-size:14px;'
-        . 'line-height:1.7}a{display:inline-block;margin-top:22px;padding:13px 26px;background:#2B0A00;'
-        . 'color:#FFE8A3;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}</style>'
+        . 'font-size:34px;line-height:1.2;margin:18px 0 12px}p{color:#1A1008;font-size:14px;'
+        . 'line-height:1.7}a{display:inline-block;margin-top:22px;padding:13px 26px;background:#1A1008;'
+        . 'color:#F5EAD8;text-decoration:none;font-size:12px;letter-spacing:.18em;text-transform:uppercase}</style>'
         . '</head><body><div class="box"><div class="k">Nova Tiles</div>'
         . '<h1>' . e($heading) . '</h1><p>' . e($message) . '</p>'
         . '<a href="' . e(url('index.php')) . '">Back to home</a></div></body></html>';
@@ -453,8 +453,8 @@ function icon(string $name, string $class = ''): string
 
 function logo_svg(bool $light = false, int $size = 44): string
 {
-    $stroke = $light ? '#FFE8A3' : '#2B0A00';
-    $gold   = '#D9480F';
+    $stroke = $light ? '#F5EAD8' : '#1A1008';
+    $gold   = '#E06020';
 
     return '<svg class="brand-mark" width="' . $size . '" height="' . $size . '" viewBox="0 0 52 52" aria-hidden="true" focusable="false">'
         . '<rect x="1" y="1" width="50" height="50" fill="none" stroke="' . $stroke . '" stroke-width="1.5"/>'
