@@ -1,7 +1,7 @@
 <?php
 /**
- * Catalogue organisation: the four main equipment categories, their product
- * types and the showroom displays that illustrate what we sell.
+ * Catalogue organisation: the main categories, their product types and the
+ * showroom displays that illustrate what we sell.
  */
 
 declare(strict_types=1);
@@ -143,6 +143,22 @@ function catalogue_departments(): array
                 'Shower Drains',
             ],
             'extra_types' => [],
+        ],
+        'tile-adhesive' => [
+            'name'          => 'Tile Adhesive',
+            'eyebrow'       => 'Main Category · 05',
+            'tagline'       => 'Strong bond, lasting finish.',
+            'description'   => 'High-strength tile adhesive for fixing floor and wall tiles securely across bathrooms, kitchens, living areas and outdoor tiling projects — sold in bags with guidance on coverage and application from our team.',
+            'image'         => 'assets/images/departments/tile-adhesive.png',
+            'image_alt'     => 'Bag of ADT Industries Tile Adhesive with the words strong bond, lasting finish',
+            'image_caption' => 'Tile Adhesive · Strong bond, lasting finish',
+            'image_fit'     => 'contain',
+            'image_width'   => 305,
+            'image_height'  => 305,
+            'showrooms'     => [],
+            'types'         => ['Tile Adhesive'],
+            'accessories'   => [],
+            'extra_types'   => [],
         ],
     ];
 

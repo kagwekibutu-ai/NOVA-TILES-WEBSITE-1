@@ -316,7 +316,7 @@ require __DIR__ . '/includes/header.php';
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                        <p class="field-help">Places the product inside one of the four main category pages and its type filter.</p>
+                        <p class="field-help">Places the product inside one of the main category pages and its type filter.</p>
                     </div>
 
                     <div class="form-field">

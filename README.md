@@ -1,10 +1,10 @@
-# Nova-tiles
+# NOVA-TILES-WEBSITE-1
 
 NOVA TILES is a catalogue and WhatsApp ordering website for tiles, taps, bathroom and sanitary ware in Ruiru, Kenya. The public website is hosted on GitHub Pages as a static site, and the full PHP + MySQL version (with admin panel) lives in `nova-tiles/`.
 
 ## Live Website
 
-**Live site:** [Open NOVA TILES](https://kagwekibutu-ai.github.io/Nova-tiles/)
+**Live site:** [Open NOVA TILES](https://kagwekibutu-ai.github.io/NOVA-TILES-WEBSITE-1/)
 
 The live site is served by GitHub Pages from the `docs/` folder on the `main` branch. It is a static snapshot of the catalogue: browsing, category and type filters, search, sorting, pagination, the order list, and WhatsApp checkout/contact all work without a server.
 
@@ -12,7 +12,7 @@ The live site is served by GitHub Pages from the `docs/` folder on the `main` br
 
 The live address is also set as the repository Website link:
 
-`gh repo edit kagwekibutu-ai/Nova-tiles --homepage "https://kagwekibutu-ai.github.io/Nova-tiles/"`
+`gh repo edit kagwekibutu-ai/NOVA-TILES-WEBSITE-1 --homepage "https://kagwekibutu-ai.github.io/NOVA-TILES-WEBSITE-1/"`
 
 ## What is included
 
@@ -29,7 +29,7 @@ The live address is also set as the repository Website link:
 GitHub Pages is configured to deploy from `main` / `docs`. Any push to `main` that changes `docs/` triggers a new deployment; no build step is required because the HTML, assets and catalogue JSON are committed.
 
 ```bash
-gh api --method POST repos/kagwekibutu-ai/Nova-tiles/pages \
+gh api --method POST repos/kagwekibutu-ai/NOVA-TILES-WEBSITE-1/pages \
   -f "source[branch]=main" -f "source[path]=/docs"
 ```
 

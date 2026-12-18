@@ -5,8 +5,8 @@ $departments = catalogue_departments();
 $department_counts = catalogue_department_counts();
 $showroom_displays = showroom_displays();
 
-$page_title = 'Collections — Taps, Toilets, Basins, Showers & Tiles — NOVA TILES';
-$page_description = 'Explore the NOVA TILES collections: taps, bathroom toilets, wash-hand basins, showers, floor tiles and wall tiles — organised by type with showroom displays and WhatsApp ordering.';
+$page_title = 'Collections — Taps, Toilets, Basins, Showers, Tiles & Tile Adhesive — NOVA TILES';
+$page_description = 'Explore the NOVA TILES collections: taps, bathroom toilets, wash-hand basins, showers, floor tiles, wall tiles and tile adhesive — organised by type with showroom displays and WhatsApp ordering.';
 $active_nav = 'collections';
 $body_class = 'page-collections';
 
@@ -24,8 +24,8 @@ require __DIR__ . '/includes/header.php';
             <p class="eyebrow">Collections</p>
             <h1>Taps, toilets, basins, showers and the surfaces around them.</h1>
             <p class="page-hero__text">
-                Four complete equipment ranges plus the floor and wall tiles that set the scene — each organised by
-                product type, with our showroom displays below.
+                Four complete equipment ranges, tile adhesive and the floor and wall tiles that set the scene — each
+                organised by product type, with our showroom displays below.
             </p>
         </div>
     </section>
@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
             <div class="section-head">
                 <div class="section-head__text">
                     <p class="eyebrow">Main Categories</p>
-                    <h2>Four essential ranges, fully catalogued.</h2>
+                    <h2>Five essential ranges, fully catalogued.</h2>
                     <p>Choose a type to go straight to the filtered catalogue, or open a range to see its showroom display and every product.</p>
                 </div>
                 <a class="section-link" href="<?= e(url('products.php')) ?>">Full catalogue <?= icon('arrow-right') ?></a>
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
                                 </div>
                                 <p class="coll-dept__count">
                                     <strong><?= $dept_count ?></strong>
-                                    <span>products</span>
+                                    <span><?= $dept_count === 1 ? 'product' : 'products' ?></span>
                                 </p>
                             </div>
 
@@ -101,7 +101,9 @@ require __DIR__ . '/includes/header.php';
 
                             <div class="coll-dept__actions">
                                 <a class="pill-btn pill-btn--dark" href="<?= e($dept_url) ?>">Explore <?= e((string) $dept['name']) ?> <?= icon('arrow-right') ?></a>
-                                <a class="text-link" href="<?= e($dept_url) ?>#showroom">See showroom display</a>
+                                <?php if ($dept['showrooms'] !== []): ?>
+                                    <a class="text-link" href="<?= e($dept_url) ?>#showroom">See showroom display</a>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </article>

@@ -7,7 +7,7 @@ $department = catalogue_department($slug);
 if ($department === null) {
     http_response_code(404);
     $page_title = 'Category Not Found — NOVA TILES';
-    $page_description = 'The main category you requested could not be found. Explore taps, toilets, basins and showers at NOVA TILES.';
+    $page_description = 'The main category you requested could not be found. Explore taps, toilets, basins, showers and tile adhesive at NOVA TILES.';
     $active_nav = 'products';
     require __DIR__ . '/includes/header.php';
     ?>
@@ -16,7 +16,7 @@ if ($department === null) {
             <div class="container">
                 <p class="eyebrow">Category</p>
                 <h1>That main category could not be found.</h1>
-                <p class="page-hero__text">Explore taps, bathroom toilets, wash-hand basins and showers from the main categories.</p>
+                <p class="page-hero__text">Explore taps, bathroom toilets, wash-hand basins, showers and tile adhesive from the main categories.</p>
                 <p style="margin-top:24px;">
                     <a class="btn btn--gold" href="<?= e(url('index.php#main-categories')) ?>">View main categories <?= icon('arrow-right') ?></a>
                 </p>
@@ -191,11 +191,11 @@ require __DIR__ . '/includes/header.php';
                 <ul class="dept-hero__stats" aria-label="Department summary">
                     <li>
                         <strong><?= $department_total ?></strong>
-                        <span>Products</span>
+                        <span><?= $department_total === 1 ? 'Product' : 'Products' ?></span>
                     </li>
                     <li>
                         <strong><?= $types_count ?></strong>
-                        <span>Types &amp; accessories</span>
+                        <span><?= $types_count === 1 ? 'Type &amp; accessory' : 'Types &amp; accessories' ?></span>
                     </li>
                     <?php if ($department_displays !== []): ?>
                         <li>

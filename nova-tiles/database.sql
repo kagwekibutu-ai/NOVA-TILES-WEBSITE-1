@@ -243,7 +243,10 @@ VALUES
  'assets/images/categories/bathroom-accessories.jpg', 0, 10),
 (11, 'Washroom Equipment', 'washroom-equipment', 'Bathroom & Washroom Accessories',
  'Towel holders, soap dispensers and practical washroom details.',
- 'assets/images/categories/washroom-equipment.jpg', 0, 11);
+ 'assets/images/categories/washroom-equipment.jpg', 0, 11),
+(12, 'Tile Adhesive', 'tile-adhesive', 'Tiles & Fixing',
+ 'High-strength tile adhesive for fixing floor and wall tiles with a strong, lasting bond.',
+ 'assets/images/categories/tile-adhesive.png', 0, 12);
 
 -- Products
 INSERT INTO products
@@ -503,7 +506,8 @@ A display piece from our Ruiru showroom, sold as part of the NOVA TILES tile col
 A display piece from our Ruiru showroom, sold as part of the NOVA TILES tile collection. Add it to your order list and our team will confirm sizes, finishes, availability and pricing on WhatsApp.', NULL, NULL, 'assets/images/products/tobacco-onyx-polished-wall-tile.jpg', 'on_request', 0, 1),
 (107, 2, NULL, 'Polished Wall Tiles', 'Green Marble-Effect Polished Wall Tile', 'green-marble-effect-polished-wall-tile', NULL, 'A deep green marble-effect wall tile that brings a calm, spa-like mood to bathrooms and feature walls.', 'A deep green marble-effect wall tile that brings a calm, spa-like mood to bathrooms and feature walls.
 
-A display piece from our Ruiru showroom, sold as part of the NOVA TILES tile collection. Add it to your order list and our team will confirm sizes, finishes, availability and pricing on WhatsApp.', NULL, NULL, 'assets/images/products/green-marble-effect-polished-wall-tile.jpg', 'on_request', 0, 1);
+A display piece from our Ruiru showroom, sold as part of the NOVA TILES tile collection. Add it to your order list and our team will confirm sizes, finishes, availability and pricing on WhatsApp.', NULL, NULL, 'assets/images/products/green-marble-effect-polished-wall-tile.jpg', 'on_request', 0, 1),
+(108, 12, 'tile-adhesive', 'Tile Adhesive', 'Tile Adhesive', 'tile-adhesive', NULL, 'High-strength tile adhesive with a strong, lasting bond for floor and wall tiles.', 'A high-strength tile adhesive for fixing floor and wall tiles securely in bathrooms, kitchens, living areas and outdoor tiling projects. The bag carries a strong-bond, lasting-finish promise from ADT Industries. Add it to your order list and our team will confirm pack sizes, coverage, availability and pricing on WhatsApp.', NULL, NULL, 'assets/images/products/tile-adhesive.jpg', 'on_request', 1, 1);
 -- Site settings
 INSERT INTO site_settings (setting_key, setting_value) VALUES
 ('whatsapp_number', '254793947137'),

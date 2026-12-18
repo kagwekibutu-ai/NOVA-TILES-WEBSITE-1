@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/init.php';
 
 $page_title = 'NOVA TILES — Tiles, Taps & Bathroom Finishes in Ruiru';
-$page_description = 'NOVA TILES in Ruiru, Kiambu County brings together floor and wall tiles, taps, bathroom toilets, wash-hand basins and showers. Browse the collection and order on WhatsApp.';
+$page_description = 'NOVA TILES in Ruiru, Kiambu County brings together floor and wall tiles, tile adhesive, taps, bathroom toilets, wash-hand basins and showers. Browse the collection and order on WhatsApp.';
 $active_nav = 'home';
 $body_class = 'page-home page-home--arta';
 
@@ -54,6 +54,16 @@ $home_collections = [
         'image' => 'assets/images/categories/wall-tiles.jpg',
         'alt'   => 'Polished marble-effect wall tiles on a showroom display',
     ],
+    [
+        'label'       => 'Tile Adhesive',
+        'note'        => 'Strong, lasting bond',
+        'href'        => url('department.php?slug=tile-adhesive'),
+        'image'       => 'assets/images/categories/tile-adhesive.png',
+        'alt'         => 'Bag of ADT Industries Tile Adhesive with the words strong bond, lasting finish',
+        'media_class' => 'arta-cat__media--contain',
+        'width'       => 305,
+        'height'      => 305,
+    ],
 ];
 
 $showroom_displays = showroom_displays();
@@ -84,8 +94,8 @@ require __DIR__ . '/includes/header.php';
             <h2 class="arta-intro__title">Finishes for the home you love coming back to.</h2>
             <div class="arta-intro__copy">
                 <p>
-                    NOVA TILES brings together floor and wall tiles, taps, bathroom toilets, wash-hand basins and
-                    showers — chosen to sit beautifully together across one room or a whole home.
+                    NOVA TILES brings together floor and wall tiles, tile adhesive, taps, bathroom toilets,
+                    wash-hand basins and showers — chosen to sit beautifully together across one room or a whole home.
                 </p>
                 <p>
                     Browse at your own pace, add what you like to your order list and continue with our team on
