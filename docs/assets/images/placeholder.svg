@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Product image coming soon">
-  <rect width="800" height="600" fill="#E7D6C1"/>
-  <g stroke="#C48A5A" stroke-opacity="0.35" stroke-width="1">
+  <rect width="800" height="600" fill="#F4A300"/>
+  <g stroke="#D9480F" stroke-opacity="0.35" stroke-width="1">
     <path d="M200 0v600M400 0v600M600 0v600M0 150h800M0 300h800M0 450h800"/>
   </g>
   <g transform="translate(364,244)">
-    <rect x="1" y="1" width="70" height="70" fill="none" stroke="#2B1D17" stroke-width="1.6"/>
-    <path d="M24.33 1v70M47.67 1v70M1 24.33h70M1 47.67h70" stroke="#2B1D17" stroke-width="1.3"/>
-    <rect x="24.33" y="24.33" width="23.34" height="23.34" fill="#C48A5A"/>
-    <rect x="47.67" y="1" width="23.33" height="23.33" fill="#2B1D17"/>
-    <rect x="1" y="47.67" width="23.33" height="23.33" fill="#2B1D17"/>
+    <rect x="1" y="1" width="70" height="70" fill="none" stroke="#2B0A00" stroke-width="1.6"/>
+    <path d="M24.33 1v70M47.67 1v70M1 24.33h70M1 47.67h70" stroke="#2B0A00" stroke-width="1.3"/>
+    <rect x="24.33" y="24.33" width="23.34" height="23.34" fill="#D9480F"/>
+    <rect x="47.67" y="1" width="23.33" height="23.33" fill="#2B0A00"/>
+    <rect x="1" y="47.67" width="23.33" height="23.33" fill="#2B0A00"/>
   </g>
-  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6" fill="#2B1D17">NOVA TILES</text>
-  <text x="400" y="398" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3" fill="#6B4A3A">IMAGE COMING SOON</text>
+  <text x="400" y="372" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6" fill="#2B0A00">NOVA TILES</text>
+  <text x="400" y="398" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" letter-spacing="3" fill="#7A1F0B">IMAGE COMING SOON</text>
 </svg>

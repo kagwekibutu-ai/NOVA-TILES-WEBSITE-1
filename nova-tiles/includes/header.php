@@ -42,7 +42,7 @@ $mobile_departments = catalogue_departments();
     <title><?= e($page_title) ?></title>
     <meta name="description" content="<?= e($page_description) ?>">
     <meta name="robots" content="<?= e($page_robots) ?>">
-    <meta name="theme-color" content="#C48A5A">
+    <meta name="theme-color" content="#D9480F">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NOVA TILES">
     <meta property="og:title" content="<?= e($page_title) ?>">
