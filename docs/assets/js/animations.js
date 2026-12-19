@@ -462,10 +462,10 @@
     const hero = document.querySelector('.arta-hero');
     const heroBg = hero ? hero.querySelector('.arta-hero__bg') : null;
     const heroWord = hero ? hero.querySelector('.arta-hero__word') : null;
+
     if (hero && heroBg) {
         const moveBgX = gsap.quickTo(heroBg, 'x', { duration: 0.85, ease: 'power3.out' });
         const moveBgY = gsap.quickTo(heroBg, 'y', { duration: 0.85, ease: 'power3.out' });
-        const moveWordX = heroWord ? gsap.quickTo(heroWord, 'x', { duration: 0.85, ease: 'power3.out' }) : null;
         const moveHero = (event) => {
             if (event.pointerType === 'touch') {
                 return;
@@ -475,19 +475,284 @@
             const ny = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)) - 0.5;
             moveBgX(nx * 28);
             moveBgY(ny * 20);
-            if (moveWordX) {
-                moveWordX(nx * 16);
-            }
         };
         const resetHero = () => {
             moveBgX(0);
             moveBgY(0);
-            if (moveWordX) {
-                moveWordX(0);
-            }
         };
         hero.addEventListener('pointermove', moveHero, { passive: true });
         hero.addEventListener('pointerleave', resetHero);
         hero.addEventListener('pointercancel', resetHero);
+    }
+
+    if (hero && heroWord && !heroWord.querySelector('.arta-hero__letter')) {
+        const wordText = heroWord.textContent.trim();
+
+        if (wordText) {
+            const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+            const letters = [];
+            const layout = { width: 1, height: 1 };
+
+            heroWord.textContent = '';
+            Array.from(wordText).forEach((character, index) => {
+                const el = document.createElement('span');
+                el.className = 'arta-hero__letter';
+                el.textContent = character === ' ' ? '\u00A0' : character;
+                heroWord.appendChild(el);
+                letters.push({
+                    el,
+                    index,
+                    relX: 0,
+                    relY: 0,
+                    width: 1,
+                    x: 0,
+                    y: 0,
+                    vx: 0,
+                    vy: 0,
+                    rotation: 0,
+                    vRotation: 0,
+                    scale: 0,
+                    vScale: 0
+                });
+            });
+            heroWord.classList.add('is-liquid-word');
+
+            const measureLetters = () => {
+                layout.width = heroWord.offsetWidth || 1;
+                layout.height = heroWord.offsetHeight || 1;
+                const contentAnchor = heroWord.offsetParent || document.body;
+                const offsetInAnchor = (el) => {
+                    let x = 0;
+                    let y = 0;
+                    let node = el;
+                    while (node && node !== contentAnchor) {
+                        x += node.offsetLeft;
+                        y += node.offsetTop;
+                        node = node.offsetParent;
+                    }
+                    return { x, y };
+                };
+                const wordOffset = offsetInAnchor(heroWord);
+                const centerX = wordOffset.x + layout.width / 2;
+                const centerY = wordOffset.y + layout.height / 2;
+                letters.forEach((letter) => {
+                    const offset = offsetInAnchor(letter.el);
+                    letter.relX = offset.x + letter.el.offsetWidth / 2 - centerX;
+                    letter.relY = offset.y + letter.el.offsetHeight / 2 - centerY;
+                    letter.width = letter.el.offsetWidth || 1;
+                });
+            };
+
+            let pointerInside = false;
+            let pointerX = 0;
+            let pointerY = 0;
+            let pointerVX = 0;
+            let pointerVY = 0;
+            let pointerTime = 0;
+            let rafId = 0;
+            let lastFrame = 0;
+            let elapsed = 0;
+
+            const settleLetters = () => {
+                letters.forEach((letter) => {
+                    letter.x = 0;
+                    letter.y = 0;
+                    letter.vx = 0;
+                    letter.vy = 0;
+                    letter.rotation = 0;
+                    letter.vRotation = 0;
+                    letter.scale = 0;
+                    letter.vScale = 0;
+                    letter.el.style.transform = '';
+                });
+                heroWord.classList.remove('is-floating');
+            };
+
+            const tick = (now) => {
+                const dt = lastFrame ? Math.min(0.033, Math.max(0.008, (now - lastFrame) / 1000)) : 0.016;
+                lastFrame = now;
+                elapsed += dt;
+
+                if (!pointerInside) {
+                    const decay = Math.exp(-dt * 10);
+                    pointerVX *= decay;
+                    pointerVY *= decay;
+                }
+
+                const wordRect = heroWord.getBoundingClientRect();
+                const scaleX = wordRect.width / layout.width;
+                const scaleY = wordRect.height / layout.height;
+                const wordCenterX = wordRect.left + wordRect.width / 2;
+                const wordCenterY = wordRect.top + wordRect.height / 2;
+                const wordRadius = Math.max(220, Math.min(520, wordRect.width * 0.55));
+                const fieldRadius = Math.max(165, Math.min(370, wordRect.width * 0.34));
+                const maxShift = Math.max(14, Math.min(44, (wordRect.width / Math.max(letters.length, 1)) * 0.13));
+
+                let sharedX = 0;
+                let sharedY = 0;
+                let sharedRotation = 0;
+                let sharedScale = 0;
+                let pointerNearWord = false;
+
+                if (pointerInside) {
+                    const wx = pointerX - wordCenterX;
+                    const wy = pointerY - wordCenterY;
+                    const wordDistance = Math.hypot(wx, wy);
+                    const proximity = Math.exp(-Math.pow(wordDistance / wordRadius, 2));
+                    pointerNearWord = proximity > 0.02;
+
+                    if (wordDistance > 0.001) {
+                        sharedX = (-wx / wordDistance) * proximity * 16;
+                        sharedY = (-wy / wordDistance) * proximity * 11;
+                    }
+                    sharedX += clamp(pointerVX * 8, -16, 16) * proximity;
+                    sharedY += clamp(pointerVY * 8, -11, 11) * proximity;
+                    sharedRotation = clamp((pointerX - wordCenterX) / Math.max(wordRect.width, 1), -0.6, 0.6) * proximity * 5;
+                    sharedScale = proximity * 0.012;
+                }
+
+                let energy = 0;
+
+                letters.forEach((letter) => {
+                    const baseX = wordCenterX + letter.relX * scaleX;
+                    const baseY = wordCenterY + letter.relY * scaleY;
+                    let targetX = sharedX;
+                    let targetY = sharedY;
+                    let targetRotation = sharedRotation;
+                    let targetScale = sharedScale;
+                    let influence = 0;
+
+                    if (pointerInside) {
+                        const dx = baseX - pointerX;
+                        const dy = baseY - pointerY;
+                        const distance = Math.hypot(dx, dy);
+                        influence = clamp(1 - distance / fieldRadius, 0, 1);
+                        influence = influence * influence * (3 - 2 * influence);
+
+                        if (influence > 0) {
+                            let ux = dx;
+                            let uy = dy;
+                            if (distance < 6) {
+                                ux = letter.index % 2 === 0 ? 1 : -1;
+                                uy = letter.index < 2 ? -0.8 : 0.8;
+                            }
+                            const length = Math.hypot(ux, uy) || 1;
+                            ux /= length;
+                            uy /= length;
+
+                            const swirl = (letter.index % 2 === 0 ? 1 : -1) * influence * 0.42;
+                            const waveX = Math.sin(elapsed * 2.3 + letter.index * 0.9) * 2.5 * influence;
+                            const waveY = Math.cos(elapsed * 2.0 + letter.index * 1.2) * 3.8 * influence;
+
+                            targetX += (ux - uy * swirl) * influence * maxShift + pointerVX * influence * 8 + waveX;
+                            targetY += (uy + ux * swirl) * influence * maxShift + pointerVY * influence * 8 + waveY;
+                            targetRotation += Math.sin(elapsed * 2.2 + letter.index * 1.15) * 2.8 * influence
+                                + clamp((pointerX - baseX) / (letter.width * scaleX + 1), -2, 2) * 3.2 * influence;
+                            targetScale += influence * 0.035;
+                        }
+                    }
+
+                    const stiffness = 68;
+                    const damping = 7.4;
+                    letter.vx += ((targetX - letter.x) * stiffness - letter.vx * damping) * dt;
+                    letter.vy += ((targetY - letter.y) * stiffness - letter.vy * damping) * dt;
+                    letter.x += letter.vx * dt;
+                    letter.y += letter.vy * dt;
+
+                    const rotationStiffness = 50;
+                    const rotationDamping = 6.2;
+                    letter.vRotation += ((targetRotation - letter.rotation) * rotationStiffness - letter.vRotation * rotationDamping) * dt;
+                    letter.rotation += letter.vRotation * dt;
+
+                    const scaleStiffness = 46;
+                    const scaleDamping = 6.6;
+                    letter.vScale += ((targetScale - letter.scale) * scaleStiffness - letter.vScale * scaleDamping) * dt;
+                    letter.scale += letter.vScale * dt;
+
+                    const skew = clamp(letter.vx * 0.014, -5, 5);
+                    const scaleValue = 1 + letter.scale;
+                    letter.el.style.transform =
+                        `translate3d(${letter.x.toFixed(2)}px, ${letter.y.toFixed(2)}px, 0) ` +
+                        `rotate(${letter.rotation.toFixed(2)}deg) ` +
+                        `skewX(${skew.toFixed(2)}deg) ` +
+                        `scale(${scaleValue.toFixed(3)})`;
+
+                    energy = Math.max(
+                        energy,
+                        Math.abs(letter.x),
+                        Math.abs(letter.y),
+                        Math.abs(letter.vx) * 0.016,
+                        Math.abs(letter.vy) * 0.016,
+                        Math.abs(letter.rotation),
+                        Math.abs(letter.vRotation) * 0.016,
+                        Math.abs(letter.scale) * 100
+                    );
+                });
+
+                heroWord.classList.toggle('is-floating', pointerNearWord || energy > 0.2);
+
+                if ((pointerInside && pointerNearWord) || energy > 0.08) {
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    rafId = 0;
+                    lastFrame = 0;
+                    settleLetters();
+                }
+            };
+
+            const startLoop = () => {
+                if (!rafId) {
+                    lastFrame = 0;
+                    rafId = requestAnimationFrame(tick);
+                }
+            };
+
+            const updatePointer = (event) => {
+                const now = performance.now();
+                if (!pointerInside) {
+                    pointerInside = true;
+                    pointerVX = 0;
+                    pointerVY = 0;
+                } else if (now - pointerTime < 180) {
+                    const dt = Math.max(8, now - pointerTime);
+                    pointerVX = clamp((event.clientX - pointerX) / dt, -3, 3);
+                    pointerVY = clamp((event.clientY - pointerY) / dt, -3, 3);
+                } else {
+                    pointerVX = 0;
+                    pointerVY = 0;
+                }
+                pointerX = event.clientX;
+                pointerY = event.clientY;
+                pointerTime = now;
+                startLoop();
+            };
+
+            const releasePointer = () => {
+                pointerInside = false;
+                pointerVX = 0;
+                pointerVY = 0;
+                startLoop();
+            };
+
+            const measure = () => {
+                measureLetters();
+                settleLetters();
+                if (pointerInside) {
+                    startLoop();
+                }
+            };
+
+            measureLetters();
+            hero.addEventListener('pointermove', updatePointer, { passive: true });
+            hero.addEventListener('pointerleave', releasePointer);
+            hero.addEventListener('pointercancel', releasePointer);
+            window.addEventListener('blur', releasePointer);
+            window.addEventListener('resize', measure);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    measureLetters();
+                });
+            }
+        }
     }
 })();
