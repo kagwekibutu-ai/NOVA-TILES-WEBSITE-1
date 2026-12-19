@@ -158,7 +158,7 @@
         <div class="container" data-checkout-page="">
             
             <div class="checkout-layout" data-checkout-layout="" hidden="">
-                <form class="form-card" method="post" action="checkout.html" data-checkout-form="" novalidate="">
+                <form class="form-card" method="post" action="checkout.html" data-checkout-form="" data-pickup-point="Ruiru, Kiambu County, Kenya" novalidate="">
                                         <input type="hidden" name="cart_json" value="" data-cart-json="">
 
                     <h2>Your Details</h2>
@@ -182,9 +182,29 @@
                             <input type="email" id="email" name="email" value="" autocomplete="email" maxlength="190" placeholder="you@example.com">
                         </div>
 
-                        <div class="field">
-                            <label for="location">Location <span class="optional">(optional)</span></label>
-                            <input type="text" id="location" name="location" value="" maxlength="190" placeholder="Area, estate or town">
+                        <div class="field field--full">
+                            <label>Fulfilment Method <span aria-hidden="true">*</span></label>
+                            <div class="choice-grid choice-grid--two">
+                                <label class="choice">
+                                    <input type="radio" name="fulfillment_method" value="delivery" checked="">
+                                    <span>Delivery to my location</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="radio" name="fulfillment_method" value="pickup">
+                                    <span>Pick up at the NOVA TILES shop</span>
+                                </label>
+                            </div>
+                            <p class="field-hint" data-fulfillment-hint="">We will confirm the delivery fee and timing on WhatsApp before you commit.</p>
+                        </div>
+
+                        <div class="field field--full">
+                            <label for="location">
+                                <span data-location-label="">Delivery Location / Address</span>
+                                <span data-location-required="" aria-hidden="true">*</span>
+                                <span class="optional" data-location-optional="" hidden="">(optional)</span>
+                            </label>
+                            <input type="text" id="location" name="location" value="" maxlength="190" required="" placeholder="Estate, road, town or nearest landmark" data-location-input="">
+                            <span class="field-hint" data-location-hint="">Include the estate, road, town or nearest landmark.</span>
                         </div>
 
                         <div class="field field--full">
@@ -288,7 +308,7 @@
     </div>
 
     <div class="container footer-legal">
-        <p>© 2026 NOVA TILES — Tiles, taps &amp; bathroom finishes. All rights reserved.</p>
+        <p>© 2026 NOVA TILES — Tiles, taps &amp; bathroom finishes. All rights reserved. <span aria-hidden="true">&middot;</span> <a class="footer-legal__link" href="testimonials.html">Testimonials</a></p>
         
     </div>
 </footer>

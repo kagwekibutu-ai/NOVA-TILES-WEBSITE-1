@@ -742,6 +742,187 @@ function preferred_contact_label(?string $value): string
     return $options[$value ?? ''] ?? 'WhatsApp';
 }
 
+function fulfillment_method_options(): array
+{
+    return [
+        'delivery' => 'Delivery to my location',
+        'pickup'   => 'Pick up at the NOVA TILES shop',
+    ];
+}
+
+function fulfillment_method_label(?string $value): string
+{
+    $options = fulfillment_method_options();
+    return $options[$value ?? ''] ?? $options['delivery'];
+}
+
+function order_fulfillment_method(array $order): string
+{
+    $method = (string) ($order['fulfillment_method'] ?? 'delivery');
+    return array_key_exists($method, fulfillment_method_options()) ? $method : 'delivery';
+}
+
+function pickup_location_text(): string
+{
+    $address = trim(setting('address'));
+    return $address !== '' ? $address : 'Ruiru, Kiambu County, Kenya';
+}
+
+function ensure_schema_updates(): void
+{
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+
+    try {
+        $column = db()->query("SHOW COLUMNS FROM orders LIKE 'fulfillment_method'")->fetch();
+        if ($column === false) {
+            db()->exec("ALTER TABLE orders ADD COLUMN fulfillment_method ENUM('delivery','pickup') NOT NULL DEFAULT 'delivery' AFTER preferred_contact");
+        }
+    } catch (Throwable $e) {
+        error_log('[NOVA TILES] Could not verify orders schema: ' . $e->getMessage());
+    }
+
+    try {
+        db()->exec(
+            "CREATE TABLE IF NOT EXISTS testimonials (
+                id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                order_id INT UNSIGNED NOT NULL,
+                customer_name VARCHAR(120) NOT NULL,
+                display_name VARCHAR(80) NOT NULL,
+                rating TINYINT UNSIGNED NOT NULL,
+                title VARCHAR(140) DEFAULT NULL,
+                message TEXT NOT NULL,
+                is_approved TINYINT(1) NOT NULL DEFAULT 0,
+                created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (id),
+                UNIQUE KEY uq_testimonial_order (order_id),
+                KEY idx_testimonial_approved (is_approved, created_at),
+                CONSTRAINT fk_testimonial_order FOREIGN KEY (order_id)
+                    REFERENCES orders (id) ON DELETE CASCADE ON UPDATE CASCADE
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+        );
+    } catch (Throwable $e) {
+        error_log('[NOVA TILES] Could not verify testimonials schema: ' . $e->getMessage());
+    }
+}
+
+function testimonial_rating_options(): array
+{
+    return [
+        5 => 'Excellent',
+        4 => 'Very good',
+        3 => 'Good',
+        2 => 'Fair',
+        1 => 'Poor',
+    ];
+}
+
+function testimonial_rating_value($value): int
+{
+    return max(1, min(5, (int) $value));
+}
+
+function rating_stars(int $rating): string
+{
+    $rating = testimonial_rating_value($rating);
+    $stars = '';
+    for ($i = 1; $i <= 5; $i++) {
+        $stars .= '<span class="rating-star' . ($i <= $rating ? ' is-on' : '') . '">' . icon('star') . '</span>';
+    }
+    return '<span class="rating-stars" role="img" aria-label="' . e($rating . ' out of 5 stars') . '">' . $stars . '</span>';
+}
+
+function get_approved_testimonials(int $limit = 6): array
+{
+    $limit = max(1, min(24, $limit));
+    try {
+        $stmt = db()->prepare(
+            'SELECT t.id, t.display_name, t.rating, t.title, t.message, t.created_at, o.order_ref
+             FROM testimonials t
+             INNER JOIN orders o ON o.id = t.order_id
+             WHERE t.is_approved = 1
+             ORDER BY t.created_at DESC, t.id DESC
+             LIMIT ' . $limit
+        );
+        $stmt->execute();
+        return $stmt->fetchAll();
+    } catch (Throwable $e) {
+        error_log('[NOVA TILES] Testimonial lookup failed: ' . $e->getMessage());
+        return [];
+    }
+}
+
+function get_order_testimonial(int $orderId): ?array
+{
+    try {
+        $stmt = db()->prepare('SELECT * FROM testimonials WHERE order_id = ? LIMIT 1');
+        $stmt->execute([$orderId]);
+        return $stmt->fetch() ?: null;
+    } catch (Throwable $e) {
+        error_log('[NOVA TILES] Testimonial order lookup failed: ' . $e->getMessage());
+        return null;
+    }
+}
+
+function testimonial_summary(array $testimonials): array
+{
+    $count = count($testimonials);
+    if ($count === 0) {
+        return ['count' => 0, 'average' => 0.0];
+    }
+    $total = 0;
+    foreach ($testimonials as $testimonial) {
+        $total += testimonial_rating_value($testimonial['rating'] ?? 0);
+    }
+    return ['count' => $count, 'average' => round($total / $count, 1)];
+}
+
+function testimonial_page_url(array $order): string
+{
+    return url(
+        'testimonial.php?ref=' . rawurlencode((string) $order['order_ref'])
+        . '&token=' . rawurlencode((string) $order['view_token'])
+    );
+}
+
+function resolve_testimonial_order(string $orderRef, string $token, string $phone): ?array
+{
+    $ref = strtoupper(clean_input($orderRef, 30));
+    if ($ref === '') {
+        return null;
+    }
+
+    $order = get_order_by_ref($ref);
+    if ($order === null) {
+        return null;
+    }
+
+    $token = trim($token);
+    if ($token !== '') {
+        return hash_equals((string) $order['view_token'], $token) ? $order : null;
+    }
+
+    $normalized = normalize_ke_whatsapp($phone);
+    if ($normalized === null) {
+        return null;
+    }
+
+    return hash_equals((string) $order['phone_normalized'], $normalized) ? $order : null;
+}
+
+function pending_testimonials_count(): int
+{
+    try {
+        return (int) db()->query('SELECT COUNT(*) FROM testimonials WHERE is_approved = 0')->fetchColumn();
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
 function get_order_by_ref(string $ref): ?array
 {
     $stmt = db()->prepare('SELECT * FROM orders WHERE order_ref = ? LIMIT 1');
@@ -795,9 +976,16 @@ function build_order_whatsapp_message(array $order, array $items): string
     }
 
     $lines[] = 'Preferred Contact: ' . preferred_contact_label($order['preferred_contact'] ?? 'whatsapp');
+    $fulfillment = order_fulfillment_method($order);
+    $lines[] = 'Fulfilment: ' . fulfillment_method_label($fulfillment);
+
+    if ($fulfillment === 'pickup') {
+        $lines[] = 'Pickup Point: ' . pickup_location_text();
+    }
 
     if (trim((string) ($order['customer_location'] ?? '')) !== '') {
-        $lines[] = 'Location: ' . (string) $order['customer_location'];
+        $lines[] = ($fulfillment === 'pickup' ? 'Customer Location: ' : 'Delivery Location: ')
+            . (string) $order['customer_location'];
     }
 
     $lines[] = '';
@@ -835,6 +1023,9 @@ function build_order_whatsapp_message(array $order, array $items): string
     }
 
     $lines[] = '';
+    $lines[] = $fulfillment === 'pickup'
+        ? 'I will collect my order from the shop.'
+        : 'Please confirm the delivery fee and delivery arrangements.';
     $lines[] = 'Kindly assist with this order.';
     $lines[] = '';
     $lines[] = 'Thank you for choosing NOVA TILES.';

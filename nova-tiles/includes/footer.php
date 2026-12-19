@@ -55,7 +55,11 @@ $inline_script = $inline_script ?? '';
     </div>
 
     <div class="container footer-legal">
-        <p>&copy; <?= e($year) ?> NOVA TILES &mdash; Tiles, taps &amp; bathroom finishes. All rights reserved.</p>
+        <p>
+            &copy; <?= e($year) ?> NOVA TILES &mdash; Tiles, taps &amp; bathroom finishes. All rights reserved.
+            <span aria-hidden="true">·</span>
+            <a class="footer-legal__link" href="<?= e(url('testimonials.php')) ?>">Testimonials</a>
+        </p>
         <a class="footer-admin" href="<?= e(url('admin/login.php')) ?>">Admin</a>
     </div>
 </footer>

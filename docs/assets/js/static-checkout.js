@@ -112,6 +112,7 @@
     }
 
     function buildOrderMessage(items, data) {
+        const method = data.fulfillment_method === 'pickup' ? 'pickup' : 'delivery';
         const lines = ['Hello NOVA TILES, I would like to place an order from your website.', '', 'Order List:'];
         let itemCount = 0;
         let allPriced = true;
@@ -141,12 +142,22 @@
         lines.push('Name: ' + data.full_name);
         lines.push('Phone: ' + data.phone);
         if (data.email) lines.push('Email: ' + data.email);
-        if (data.location) lines.push('Location: ' + data.location);
         lines.push('Preferred Contact: ' + (data.preferred_contact || 'WhatsApp'));
+        lines.push('Fulfilment: ' + (method === 'pickup'
+            ? 'Pick up at the NOVA TILES shop'
+            : 'Delivery to my location'));
+        if (method === 'pickup') {
+            lines.push('Pickup Point: ' + (data.pickup_point || 'Ruiru, Kiambu County, Kenya'));
+        }
+        if (data.location) {
+            lines.push((method === 'pickup' ? 'Customer Location: ' : 'Delivery Location: ') + data.location);
+        }
         if (data.notes) {
             lines.push('', 'Additional Notes:', data.notes);
         }
-        lines.push('', 'Please confirm availability, pricing and delivery.');
+        lines.push('', method === 'pickup'
+            ? 'Please confirm availability, pricing and pickup arrangements.'
+            : 'Please confirm availability, pricing and delivery.');
         return lines.join('\n');
     }
 
@@ -154,10 +165,15 @@
         const fd = new FormData(form);
         const contactLabels = { whatsapp: 'WhatsApp', phone_call: 'Phone call', sms: 'SMS', email: 'Email' };
         const rawContact = fieldValue(fd, 'preferred_contact');
+        const fulfillment = fieldValue(fd, 'fulfillment_method') === 'pickup' ? 'pickup' : 'delivery';
         return {
             full_name: fieldValue(fd, 'full_name'),
             phone: fieldValue(fd, 'phone'),
             email: fieldValue(fd, 'email'),
+            fulfillment_method: fulfillment,
+            pickup_point: fulfillment === 'pickup'
+                ? String(form.getAttribute('data-pickup-point') || 'Ruiru, Kiambu County, Kenya')
+                : '',
             location: fieldValue(fd, 'location'),
             preferred_contact: contactLabels[rawContact] || rawContact || 'WhatsApp',
             notes: fieldValue(fd, 'notes')
@@ -180,9 +196,15 @@
             const errors = [];
             if (!data.full_name) errors.push('Please enter your full name.');
             if (!data.phone || data.phone.replace(/\D/g, '').length < 9) errors.push('Please enter a valid phone number.');
+            if (data.fulfillment_method === 'delivery' && !data.location) {
+                errors.push('Please enter your delivery location, estate or town so we can arrange delivery.');
+            }
             if (errors.length) {
                 showAlert(form, 'error', errors.join(' '));
-                const invalid = !data.full_name ? form.querySelector('[name="full_name"]') : form.querySelector('[name="phone"]');
+                let invalid = null;
+                if (!data.full_name) invalid = form.querySelector('[name="full_name"]');
+                else if (!data.phone || data.phone.replace(/\D/g, '').length < 9) invalid = form.querySelector('[name="phone"]');
+                else if (data.fulfillment_method === 'delivery' && !data.location) invalid = form.querySelector('[name="location"]');
                 if (invalid) invalid.focus();
                 return;
             }
@@ -207,7 +229,7 @@
                 const url = 'https://wa.me/' + whatsappNumber() + '?text=' + encodeURIComponent(message);
                 openWhatsApp(url);
                 showAlert(form, 'info',
-                    'WhatsApp is opening with your order details. Send the message there so our team can confirm availability, pricing and delivery. Your order list is kept on this device in case you need to resend it.',
+                    'WhatsApp is opening with your order details. Send the message there so our team can confirm availability, pricing and next steps. Your order list is kept on this device in case you need to resend it.',
                     url);
                 if (submit) submit.disabled = false;
             }).catch(function () {

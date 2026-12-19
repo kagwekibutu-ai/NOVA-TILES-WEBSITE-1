@@ -1595,6 +1595,129 @@ table.admin-table {
     align-items: start;
 }
 
+/* ---------- Testimonials ---------- */
+.rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: rgba(34, 34, 34, 0.24);
+    line-height: 1;
+}
+
+.rating-star {
+    display: inline-flex;
+}
+
+.rating-star .icon {
+    width: 16px;
+    height: 16px;
+}
+
+.rating-star.is-on {
+    color: var(--gold);
+}
+
+.rating-star.is-on .icon {
+    fill: currentColor;
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.filter-tab span {
+    font-size: 10px;
+    color: var(--stone);
+}
+
+.filter-tab:hover {
+    border-color: var(--gold);
+}
+
+.filter-tab.is-active {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--ivory);
+}
+
+.filter-tab.is-active span {
+    color: var(--ivory);
+}
+
+.testimonial-admin-list {
+    display: grid;
+    gap: 16px;
+}
+
+.testimonial-admin-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.testimonial-admin-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.testimonial-admin-card h2 {
+    margin-top: 8px;
+    font-size: 21px;
+}
+
+.testimonial-admin-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.testimonial-admin-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: none;
+}
+
+.testimonial-admin-card__actions form {
+    margin: 0;
+}
+
+.testimonial-admin-card blockquote,
+.testimonial-admin-preview blockquote {
+    margin: 0;
+}
+
+.testimonial-admin-preview {
+    margin-bottom: 16px;
+}
+
+.testimonial-admin-preview p {
+    margin: 10px 0;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
     .stat-grid {
@@ -1705,5 +1828,13 @@ table.admin-table {
 
     .admin-toolbar .spacer {
         display: none;
+    }
+
+    .testimonial-admin-card__head {
+        flex-direction: column;
+    }
+
+    .testimonial-admin-card__actions {
+        justify-content: flex-start;
     }
 }

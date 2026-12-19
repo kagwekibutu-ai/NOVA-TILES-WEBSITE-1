@@ -67,6 +67,8 @@ $home_collections = [
 ];
 
 $showroom_displays = showroom_displays();
+$home_testimonials = get_approved_testimonials(3);
+$home_testimonial_summary = testimonial_summary($home_testimonials);
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -149,6 +151,63 @@ require __DIR__ . '/includes/header.php';
             </div>
         </section>
     <?php endif; ?>
+
+    <!-- Customer testimonials -->
+    <section class="section testimonial-home" aria-labelledby="testimonials-heading">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-head__text">
+                    <p class="eyebrow">Verified Customer Reviews</p>
+                    <h2 id="testimonials-heading">Trusted by homeowners like you.</h2>
+                    <p>Real feedback from customers with completed NOVA TILES orders. Every testimonial is checked by our team before publishing.</p>
+                    <?php if ((int) $home_testimonial_summary['count'] > 0): ?>
+                        <div class="testimonials-summary testimonials-summary--compact">
+                            <?= rating_stars((int) round((float) $home_testimonial_summary['average'])) ?>
+                            <span><strong><?= e(number_format((float) $home_testimonial_summary['average'], 1)) ?>/5</strong> from verified orders</span>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <a class="section-link" href="<?= e(url('testimonials.php')) ?>">Read all testimonials <?= icon('arrow-right') ?></a>
+            </div>
+
+            <?php if ($home_testimonials): ?>
+                <div class="testimonial-grid testimonial-grid--home">
+                    <?php foreach ($home_testimonials as $testimonial): ?>
+                        <article class="testimonial-card">
+                            <div class="testimonial-card__top">
+                                <?= rating_stars((int) $testimonial['rating']) ?>
+                                <span class="testimonial-card__verified"><?= icon('shield') ?> Verified order</span>
+                            </div>
+                            <?php if (trim((string) ($testimonial['title'] ?? '')) !== ''): ?>
+                                <h3><?= e((string) $testimonial['title']) ?></h3>
+                            <?php endif; ?>
+                            <blockquote><?= e(mb_strimwidth(trim((string) $testimonial['message']), 0, 260, '…')) ?></blockquote>
+                            <footer class="testimonial-card__footer">
+                                <span class="testimonial-card__avatar" aria-hidden="true">
+                                    <?= e(mb_strtoupper(mb_substr(trim((string) $testimonial['display_name']), 0, 1))) ?>
+                                </span>
+                                <div>
+                                    <strong><?= e((string) $testimonial['display_name']) ?></strong>
+                                    <span>Verified customer</span>
+                                </div>
+                            </footer>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+                <div class="testimonial-home__actions">
+                    <a class="btn btn--gold" href="<?= e(url('testimonial.php')) ?>"><?= icon('star') ?> Share Your Experience</a>
+                </div>
+            <?php else: ?>
+                <div class="testimonial-home__empty">
+                    <div>
+                        <h3>Be the first to share your experience.</h3>
+                        <p>Once your order is complete, you can leave a star rating and a short review. Approved reviews appear here and on our testimonials page.</p>
+                    </div>
+                    <a class="btn btn--gold" href="<?= e(url('testimonial.php')) ?>"><?= icon('star') ?> Leave a Review</a>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
 
     <!-- Consultation band -->
     <section class="arta-cta">

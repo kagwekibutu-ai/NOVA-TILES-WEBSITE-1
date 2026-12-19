@@ -177,6 +177,7 @@ require __DIR__ . '/includes/header.php';
                     <a class="quick-link" href="<?= e(url('admin/product-form.php')) ?>"><?= icon('plus') ?> Add Product</a>
                     <a class="quick-link" href="<?= e(url('admin/orders.php')) ?>"><?= icon('clipboard') ?> Orders</a>
                     <a class="quick-link" href="<?= e(url('admin/messages.php')) ?>"><?= icon('messages') ?> Messages</a>
+                    <a class="quick-link" href="<?= e(url('admin/testimonials.php')) ?>"><?= icon('star') ?> Testimonials</a>
                     <a class="quick-link" href="<?= e(url('admin/settings.php')) ?>"><?= icon('settings') ?> Settings</a>
                 </div>
 

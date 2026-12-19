@@ -7,6 +7,7 @@
 $admin = current_admin();
 $unread_messages = unread_messages_count();
 $new_orders = new_orders_count();
+$pending_testimonials = pending_testimonials_count();
 $admin_flashes = get_flashes();
 $admin_page_title = $page_title ?? 'Dashboard';
 $active_admin = $active_admin ?? '';
@@ -59,6 +60,12 @@ $admin_initial = mb_strtoupper(mb_substr((string) ($admin['username'] ?? 'A'), 0
             <?= icon('messages') ?> Messages
             <?php if ($unread_messages > 0): ?>
                 <span class="admin-nav__badge"><?= $unread_messages ?></span>
+            <?php endif; ?>
+        </a>
+        <a class="<?= $active_admin === 'testimonials' ? 'is-active' : '' ?>" href="<?= e(url('admin/testimonials.php')) ?>">
+            <?= icon('star') ?> Testimonials
+            <?php if ($pending_testimonials > 0): ?>
+                <span class="admin-nav__badge"><?= $pending_testimonials ?></span>
             <?php endif; ?>
         </a>
 

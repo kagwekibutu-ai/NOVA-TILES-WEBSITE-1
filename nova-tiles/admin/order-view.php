@@ -35,6 +35,8 @@ if (is_post()) {
 }
 
 $items = get_order_items($id);
+$fulfillment_method = order_fulfillment_method($order);
+$order_testimonial = get_order_testimonial($id);
 $customer_whatsapp = whatsapp_url(
     'Hello ' . (string) $order['customer_name'] . ', this is NOVA TILES regarding your order ' . (string) $order['order_ref'] . '.',
     (string) $order['phone_normalized']
@@ -166,7 +168,14 @@ require __DIR__ . '/includes/header.php';
                         <div><dt>Email</dt><dd><a href="mailto:<?= e((string) $order['customer_email']) ?>"><?= e((string) $order['customer_email']) ?></a></dd></div>
                     <?php endif; ?>
                     <div><dt>Preferred Contact</dt><dd><?= e(preferred_contact_label($order['preferred_contact'] ?? null)) ?></dd></div>
-                    <div><dt>Location</dt><dd><?= e((string) ($order['customer_location'] ?? '') !== '' ? (string) $order['customer_location'] : 'Not provided') ?></dd></div>
+                    <div><dt>Fulfilment</dt><dd><?= e(fulfillment_method_label($fulfillment_method)) ?></dd></div>
+                    <?php if ($fulfillment_method === 'pickup'): ?>
+                        <div><dt>Pickup Point</dt><dd><?= e(pickup_location_text()) ?></dd></div>
+                    <?php endif; ?>
+                    <div>
+                        <dt><?= $fulfillment_method === 'pickup' ? 'Customer Location' : 'Delivery Location' ?></dt>
+                        <dd><?= e((string) ($order['customer_location'] ?? '') !== '' ? (string) $order['customer_location'] : 'Not provided') ?></dd>
+                    </div>
                     <div><dt>Order Reference</dt><dd><?= e((string) $order['order_ref']) ?></dd></div>
                     <div><dt>Placed</dt><dd><?= e(format_datetime($order['created_at'] ?? null)) ?></dd></div>
                 </dl>
@@ -180,6 +189,39 @@ require __DIR__ . '/includes/header.php';
                 <?php endif; ?>
 
                 <p class="field-help"><a href="<?= e(url('order-confirmation.php?ref=' . rawurlencode((string) $order['order_ref']) . '&token=' . rawurlencode((string) $order['view_token']))) ?>" target="_blank" rel="noopener">Open customer confirmation page</a></p>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <div class="card-head">
+                <div>
+                    <h2>Customer Testimonial</h2>
+                    <p>Collect feedback once the order has been fulfilled.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <?php if (($order['status'] ?? '') !== 'completed'): ?>
+                    <p class="field-help mt-0">Mark this order as <strong>Completed</strong> to enable the customer testimonial form.</p>
+                <?php elseif ($order_testimonial === null): ?>
+                    <p>Send the customer their private testimonial link. Only orders marked completed can submit a review.</p>
+                    <p class="field-help"><a href="<?= e(testimonial_page_url($order)) ?>" target="_blank" rel="noopener">Open customer testimonial form <?= icon('external') ?></a></p>
+                    <a class="btn btn--outline btn--block" href="<?= e(url('admin/testimonials.php?status=all')) ?>">Manage Testimonials</a>
+                <?php else: ?>
+                    <div class="testimonial-admin-preview">
+                        <div class="badge-row">
+                            <?= rating_stars((int) $order_testimonial['rating']) ?>
+                            <span class="pill <?= (int) $order_testimonial['is_approved'] === 1 ? 'pill--completed' : 'pill--new' ?>">
+                                <?= (int) $order_testimonial['is_approved'] === 1 ? 'Published' : 'Pending approval' ?>
+                            </span>
+                        </div>
+                        <?php if (trim((string) ($order_testimonial['title'] ?? '')) !== ''): ?>
+                            <p><strong><?= e((string) $order_testimonial['title']) ?></strong></p>
+                        <?php endif; ?>
+                        <blockquote class="order-notes"><?= e((string) $order_testimonial['message']) ?></blockquote>
+                        <p class="field-help">Submitted <?= e(format_datetime($order_testimonial['created_at'] ?? null)) ?> as <?= e((string) $order_testimonial['display_name']) ?>.</p>
+                    </div>
+                    <a class="btn btn--dark btn--block" href="<?= e(url('admin/testimonials.php')) ?>">Moderate Testimonials</a>
+                <?php endif; ?>
             </div>
         </div>
 

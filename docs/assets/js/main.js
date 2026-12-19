@@ -252,6 +252,56 @@
             });
         });
 
+        /* ---------- Fulfilment method ---------- */
+        const fulfilmentForm = document.querySelector('[data-checkout-form]');
+        if (fulfilmentForm) {
+            const pickupPoint = fulfilmentForm.getAttribute('data-pickup-point') || 'the NOVA TILES shop';
+            const locationInput = fulfilmentForm.querySelector('#location');
+            const locationLabel = fulfilmentForm.querySelector('[data-location-label]');
+            const locationRequired = fulfilmentForm.querySelector('[data-location-required]');
+            const locationOptional = fulfilmentForm.querySelector('[data-location-optional]');
+            const locationHint = fulfilmentForm.querySelector('[data-location-hint]');
+            const fulfilmentHint = fulfilmentForm.querySelector('[data-fulfillment-hint]');
+
+            const updateFulfilment = function () {
+                const selected = fulfilmentForm.querySelector('input[name="fulfillment_method"]:checked');
+                const isPickup = !!selected && selected.value === 'pickup';
+
+                if (locationInput) {
+                    locationInput.required = !isPickup;
+                    locationInput.placeholder = isPickup
+                        ? 'Area, estate or town (optional)'
+                        : 'Estate, road, town or nearest landmark';
+                }
+                if (locationLabel) {
+                    locationLabel.textContent = isPickup ? 'Location / Collection Note' : 'Delivery Location / Address';
+                }
+                if (locationRequired) {
+                    locationRequired.hidden = isPickup;
+                }
+                if (locationOptional) {
+                    locationOptional.hidden = !isPickup;
+                }
+                if (locationHint) {
+                    locationHint.textContent = isPickup
+                        ? 'Used only if we need to reach you about collection.'
+                        : 'Include the estate, road, town or nearest landmark.';
+                }
+                if (fulfilmentHint) {
+                    fulfilmentHint.textContent = isPickup
+                        ? 'Collect from our shop at ' + pickupPoint + '. We will confirm when your order is ready.'
+                        : 'We will confirm the delivery fee and timing on WhatsApp before you commit.';
+                }
+            };
+
+            fulfilmentForm.addEventListener('change', function (event) {
+                if (event.target && event.target.name === 'fulfillment_method') {
+                    updateFulfilment();
+                }
+            });
+            updateFulfilment();
+        }
+
         /* ---------- Copy to clipboard ---------- */
         document.querySelectorAll('[data-copy-target]').forEach(function (button) {
             button.addEventListener('click', function () {

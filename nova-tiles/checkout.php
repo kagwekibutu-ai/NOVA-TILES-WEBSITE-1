@@ -7,10 +7,11 @@ $ordering_enabled = whatsapp_configured();
 $form = [
     'full_name'         => '',
     'phone'             => '',
-    'email'             => '',
-    'location'          => '',
-    'preferred_contact' => 'whatsapp',
-    'notes'             => '',
+    'email'              => '',
+    'fulfillment_method' => 'delivery',
+    'location'           => '',
+    'preferred_contact'  => 'whatsapp',
+    'notes'              => '',
 ];
 
 if (is_post()) {
@@ -19,6 +20,7 @@ if (is_post()) {
     $form['full_name'] = clean_input($_POST['full_name'] ?? '', 120);
     $form['phone'] = clean_input($_POST['phone'] ?? '', 40);
     $form['email'] = clean_input($_POST['email'] ?? '', 190);
+    $form['fulfillment_method'] = clean_input($_POST['fulfillment_method'] ?? 'delivery', 20);
     $form['location'] = clean_input($_POST['location'] ?? '', 190);
     $form['preferred_contact'] = clean_input($_POST['preferred_contact'] ?? 'whatsapp', 30);
     $form['notes'] = clean_input($_POST['notes'] ?? '', 1000);
@@ -36,6 +38,13 @@ if (is_post()) {
 
     if ($form['email'] !== '' && !filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address, or leave the email field empty.';
+    }
+
+    if (!array_key_exists($form['fulfillment_method'], fulfillment_method_options())) {
+        $form['fulfillment_method'] = 'delivery';
+        $errors[] = 'Please choose whether you would like delivery or shop pickup.';
+    } elseif ($form['fulfillment_method'] === 'delivery' && $form['location'] === '') {
+        $errors[] = 'Please enter your delivery location, estate or town so we can arrange delivery.';
     }
 
     if (!array_key_exists($form['preferred_contact'], $preferred_options)) {
@@ -153,9 +162,9 @@ if (is_post()) {
                     $order_stmt = $pdo->prepare(
                         'INSERT INTO orders
                             (order_ref, view_token, customer_id, customer_name, customer_phone, phone_normalized,
-                             customer_email, customer_location, preferred_contact, notes, subtotal, total_items,
-                             has_unpriced_items, status)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                             customer_email, customer_location, preferred_contact, fulfillment_method, notes,
+                             subtotal, total_items, has_unpriced_items, status)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
                     );
                     $order_stmt->execute([
                         $order_ref,
@@ -167,6 +176,7 @@ if (is_post()) {
                         $form['email'] !== '' ? $form['email'] : null,
                         $form['location'] !== '' ? $form['location'] : null,
                         $form['preferred_contact'],
+                        $form['fulfillment_method'],
                         $form['notes'] !== '' ? $form['notes'] : null,
                         $subtotal_value,
                         $total_items,
@@ -218,6 +228,7 @@ $page_title = 'Checkout — NOVA TILES';
 $page_description = 'Complete your NOVA TILES order details, then send your order list directly to our team on WhatsApp. No account or online payment required.';
 $active_nav = 'products';
 $body_class = 'page-checkout';
+$is_delivery = $form['fulfillment_method'] !== 'pickup';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -254,7 +265,7 @@ require __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <div class="checkout-layout" data-checkout-layout>
-                <form class="form-card" method="post" action="<?= e(url('checkout.php')) ?>" data-checkout-form novalidate>
+                <form class="form-card" method="post" action="<?= e(url('checkout.php')) ?>" data-checkout-form data-pickup-point="<?= e(pickup_location_text()) ?>" novalidate>
                     <?= csrf_field() ?>
                     <input type="hidden" name="cart_json" value="" data-cart-json>
 
@@ -285,9 +296,33 @@ require __DIR__ . '/includes/header.php';
                             <input type="email" id="email" name="email" value="<?= e($form['email']) ?>" autocomplete="email" maxlength="190" placeholder="you@example.com">
                         </div>
 
-                        <div class="field">
-                            <label for="location">Location <span class="optional">(optional)</span></label>
-                            <input type="text" id="location" name="location" value="<?= e($form['location']) ?>" maxlength="190" placeholder="Area, estate or town">
+                        <div class="field field--full">
+                            <label>Fulfilment Method <span aria-hidden="true">*</span></label>
+                            <div class="choice-grid choice-grid--two">
+                                <?php foreach (fulfillment_method_options() as $value => $label): ?>
+                                    <label class="choice">
+                                        <input type="radio" name="fulfillment_method" value="<?= e($value) ?>" <?= $form['fulfillment_method'] === $value ? 'checked' : '' ?>>
+                                        <span><?= e($label) ?></span>
+                                    </label>
+                                <?php endforeach; ?>
+                            </div>
+                            <p class="field-hint" data-fulfillment-hint>
+                                <?= $is_delivery
+                                    ? 'We will confirm the delivery fee and timing on WhatsApp before you commit.'
+                                    : 'Collect from our shop at ' . e(pickup_location_text()) . '. We will confirm when your order is ready.' ?>
+                            </p>
+                        </div>
+
+                        <div class="field field--full">
+                            <label for="location">
+                                <span data-location-label><?= $is_delivery ? 'Delivery Location / Address' : 'Location / Collection Note' ?></span>
+                                <span data-location-required <?= $is_delivery ? '' : 'hidden' ?> aria-hidden="true">*</span>
+                                <span class="optional" data-location-optional <?= $is_delivery ? 'hidden' : '' ?>>(optional)</span>
+                            </label>
+                            <input type="text" id="location" name="location" value="<?= e($form['location']) ?>" maxlength="190" <?= $is_delivery ? 'required' : '' ?> placeholder="<?= $is_delivery ? 'Estate, road, town or nearest landmark' : 'Area, estate or town (optional)' ?>" data-location-input>
+                            <span class="field-hint" data-location-hint>
+                                <?= $is_delivery ? 'Include the estate, road, town or nearest landmark.' : 'Used only if we need to reach you about collection.' ?>
+                            </span>
                         </div>
 
                         <div class="field field--full">

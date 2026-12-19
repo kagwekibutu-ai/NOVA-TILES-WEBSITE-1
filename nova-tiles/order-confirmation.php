@@ -35,6 +35,8 @@ $items = get_order_items((int) $order['id']);
 $message = build_order_whatsapp_message($order, $items);
 $wa_url = whatsapp_url($message);
 $subtotal_display = $order['subtotal'] !== null ? format_price($order['subtotal']) : 'Request Quotation';
+$fulfillment_method = order_fulfillment_method($order);
+$testimonial = get_order_testimonial((int) $order['id']);
 
 $page_title = 'Order Prepared — ' . $order['order_ref'] . ' — NOVA TILES';
 $page_description = 'Your NOVA TILES order list has been prepared. Send it to our team on WhatsApp to complete your enquiry.';
@@ -102,6 +104,28 @@ require __DIR__ . '/includes/header.php';
                         <a class="btn btn--outline btn--block" href="<?= e(url('products.php')) ?>">Continue Shopping</a>
                     </div>
 
+                    <?php if (($order['status'] ?? '') === 'completed'): ?>
+                        <div class="confirm-review">
+                            <?php if ($testimonial === null): ?>
+                                <p class="eyebrow">Share Your Experience</p>
+                                <h2>How did we do?</h2>
+                                <p>Your order is complete. Leave a star rating and a short review to help other homeowners choose with confidence.</p>
+                                <a class="btn btn--gold btn--block" href="<?= e(testimonial_page_url($order)) ?>">
+                                    <?= icon('star') ?> Leave a Testimonial
+                                </a>
+                            <?php else: ?>
+                                <p class="eyebrow">Thank You</p>
+                                <h2>Your review is with our team.</h2>
+                                <p>
+                                    <?= (int) $testimonial['is_approved'] === 1
+                                        ? 'Your testimonial has been published on our website.'
+                                        : 'We have received your testimonial and will publish it after a quick review.' ?>
+                                </p>
+                                <a class="btn btn--outline btn--block" href="<?= e(url('testimonials.php')) ?>">Read Customer Stories</a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+
                     <p class="confirm-wa__preview-label" style="margin-top:24px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);">
                         Message Preview
                     </p>
@@ -159,9 +183,19 @@ require __DIR__ . '/includes/header.php';
                                 <dt>Preferred Contact</dt>
                                 <dd><?= e(preferred_contact_label($order['preferred_contact'] ?? 'whatsapp')) ?></dd>
                             </div>
+                            <div>
+                                <dt>Fulfilment</dt>
+                                <dd><?= e(fulfillment_method_label($fulfillment_method)) ?></dd>
+                            </div>
+                            <?php if ($fulfillment_method === 'pickup'): ?>
+                                <div>
+                                    <dt>Pickup Point</dt>
+                                    <dd><?= e(pickup_location_text()) ?></dd>
+                                </div>
+                            <?php endif; ?>
                             <?php if (trim((string) ($order['customer_location'] ?? '')) !== ''): ?>
                                 <div>
-                                    <dt>Location</dt>
+                                    <dt><?= $fulfillment_method === 'pickup' ? 'Customer Location' : 'Delivery Location' ?></dt>
                                     <dd><?= e((string) $order['customer_location']) ?></dd>
                                 </div>
                             <?php endif; ?>
@@ -178,8 +212,10 @@ require __DIR__ . '/includes/header.php';
                         </dl>
 
                         <p class="checkout-summary__note" style="margin-top:16px;">
-                            No payment has been taken. Our team will confirm pricing, availability and arrangements
-                            with you directly on WhatsApp.
+                            No payment has been taken. Our team will confirm pricing, availability and
+                            <?= $fulfillment_method === 'pickup'
+                                ? 'a collection time at ' . e(pickup_location_text()) . ' with you directly on WhatsApp.'
+                                : 'delivery arrangements with you directly on WhatsApp.' ?>
                         </p>
                     </div>
                 </aside>

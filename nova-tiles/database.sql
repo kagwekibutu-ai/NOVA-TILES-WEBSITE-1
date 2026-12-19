@@ -22,6 +22,7 @@ CREATE DATABASE IF NOT EXISTS nova_tiles
     COLLATE utf8mb4_unicode_ci;
 USE nova_tiles;
 
+DROP TABLE IF EXISTS testimonials;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS customers;
@@ -129,6 +130,7 @@ CREATE TABLE orders (
     customer_email VARCHAR(190) DEFAULT NULL,
     customer_location VARCHAR(190) DEFAULT NULL,
     preferred_contact ENUM('whatsapp','phone_call','sms','email') NOT NULL DEFAULT 'whatsapp',
+    fulfillment_method ENUM('delivery','pickup') NOT NULL DEFAULT 'delivery',
     notes TEXT DEFAULT NULL,
     subtotal DECIMAL(12,2) DEFAULT NULL,
     total_items INT UNSIGNED NOT NULL DEFAULT 0,
@@ -169,6 +171,27 @@ CREATE TABLE order_items (
         REFERENCES orders (id) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_item_product FOREIGN KEY (product_id)
         REFERENCES products (id) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------
+-- Customer testimonials (one per completed order, moderated)
+-- ------------------------------------------------------------
+CREATE TABLE testimonials (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    order_id INT UNSIGNED NOT NULL,
+    customer_name VARCHAR(120) NOT NULL,
+    display_name VARCHAR(80) NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL,
+    title VARCHAR(140) DEFAULT NULL,
+    message TEXT NOT NULL,
+    is_approved TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_testimonial_order (order_id),
+    KEY idx_testimonial_approved (is_approved, created_at),
+    CONSTRAINT fk_testimonial_order FOREIGN KEY (order_id)
+        REFERENCES orders (id) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------

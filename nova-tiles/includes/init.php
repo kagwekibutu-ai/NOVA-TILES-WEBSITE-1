@@ -11,6 +11,7 @@ require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/catalogue.php';
 
 app_session_start();
+ensure_schema_updates();
 
 if (!headers_sent()) {
     header('X-Content-Type-Options: nosniff');
