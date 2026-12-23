@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
 
 <main id="main">
     <!-- Hero -->
-    <section class="arta-hero" aria-label="NOVA TILES">
+    <section class="arta-hero" id="home" aria-label="NOVA TILES">
         <img class="arta-hero__bg" src="<?= e(image_url(setting('hero_image'))) ?>" alt="Contemporary interior finished with large-format tiles, warm wood tones and calm neutral surfaces" fetchpriority="high">
         <span class="arta-hero__shade" aria-hidden="true"></span>
 
@@ -221,6 +221,8 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </section>
+
+    <?php require __DIR__ . '/includes/home-mobile-sections.php'; ?>
 </main>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

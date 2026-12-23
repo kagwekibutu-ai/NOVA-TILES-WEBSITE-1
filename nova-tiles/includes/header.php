@@ -98,6 +98,18 @@ $mobile_departments = catalogue_departments();
             </button>
         </div>
     </div>
+    <nav class="mobile-top-nav container" aria-label="Mobile top links">
+        <?php foreach ($nav_items as $nav_key => $nav_item): ?>
+            <?php
+            $mobile_href = $nav_item['href'];
+            if ($active_nav === 'home') {
+                $anchor = $nav_key === 'home' ? 'home' : ($nav_key === 'products' ? 'catalogue' : $nav_key);
+                $mobile_href = '#' . $anchor;
+            }
+            ?>
+            <a class="<?= $active_nav === $nav_key ? 'is-active' : '' ?>" href="<?= e($mobile_href) ?>"><?= e($nav_item['label']) ?></a>
+        <?php endforeach; ?>
+    </nav>
 </header>
 
 <?php $flashes = get_flashes(); ?>
